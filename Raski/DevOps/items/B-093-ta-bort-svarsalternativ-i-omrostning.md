@@ -14,7 +14,8 @@ Som skapare av en omröstning vill jag kunna ta bort svarsalternativ så att omr
 innehåller relevanta alternativ.
 
 ## Acceptanskriterier
-- [x] När skaparen redigerar omröstningen kan alla alternativ tas bort, inte bara nya.
+- [x] När skaparen redigerar omröstningen och tömmer texten i ett sparat alternativ tas
+      alternativet bort. Ingen separat ta bort-knapp behövs för sparade alternativ.
 - [x] Borttagna alternativ försvinner från omröstningen när ändringen sparas.
 - [x] Röster på ett borttaget alternativ räknas inte längre. En röst som bara gällde borttagna
 	  alternativ tas bort helt.

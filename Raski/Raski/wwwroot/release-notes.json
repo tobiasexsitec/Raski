@@ -1,7 +1,7 @@
 [
   { "version": "1.1.2", "date": "2026-11-27",
     "notes": [
-      "Den som skapat en omröstning kan ta bort svarsalternativ när omröstningen redigeras."
+      kan ta bort ett svarsalternativ genom att tömma dess text när omröstningen redigeras.
     ]
   },
   { "version": "1.1.1", "date": "2026-11-27",
