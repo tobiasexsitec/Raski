@@ -20,6 +20,8 @@ innehåller relevanta alternativ.
 - [x] Röster på ett borttaget alternativ räknas inte längre. En röst som bara gällde borttagna
 	  alternativ tas bort helt.
 - [x] Bara skaparen kan ta bort alternativ.
+- [x] Bugg: Har någon i hushållet röstat visas omröstningen inte längre som obesvarad i
+      att göra-kortet på översikten.
 
 ## Öppna frågor
 –
