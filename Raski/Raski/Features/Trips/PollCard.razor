@@ -348,6 +348,19 @@
             }
 
             var order = Poll.Options.Count == 0 ? 0 : Poll.Options.Max(o => o.Order) + 1;
+            var keptIds = edit.Options.Where(o => o.IsSaved).Select(o => o.Id).ToHashSet();
+
+            foreach (var removed in Poll.Options.Where(o => !keptIds.Contains(o.Id)).ToList())
+            {
+                await PollService.DeleteOptionAsync(Poll.TripId, Poll.Id, removed.Id);
+                Poll.Options.Remove(removed);
+
+                foreach (var vote in Poll.Votes.Where(v => v.OptionIds.Remove(removed.Id) && v.OptionIds.Count == 0).ToList())
+                {
+                    await PollService.DeleteVoteAsync(Poll.TripId, Poll.Id, vote.VoterUid);
+                    Poll.Votes.Remove(vote);
+                }
+            }
 
             foreach (var draftOption in edit.FilledOptions)
             {

@@ -20,15 +20,12 @@
                        placeholder="@($"Alternativ {number}")"
                        @bind="option.Text"
                        @bind:event="oninput" />
-                @if (!option.IsSaved)
-                {
-                    <button type="button"
-                            class="btn btn-secondary btn-sm"
-                            aria-label="@($"Ta bort alternativ {number}")"
-                            @onclick="() => Draft.Options.Remove(option)">
-                        ✕
-                    </button>
-                }
+                <button type="button"
+                        class="btn btn-secondary btn-sm"
+                        aria-label="@($"Ta bort alternativ {number}")"
+                        @onclick="() => Draft.Options.Remove(option)">
+                    ✕
+                </button>
             </div>
         }
         <button type="button" class="btn btn-secondary btn-sm" @onclick="() => Draft.Options.Add(new())">

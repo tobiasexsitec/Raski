@@ -1,4 +1,9 @@
 [
+  { "version": "1.1.2", "date": "2026-11-27",
+    "notes": [
+      "Den som skapat en omröstning kan ta bort svarsalternativ när omröstningen redigeras."
+    ]
+  },
   { "version": "1.1.1", "date": "2026-11-27",
     "notes": [
       "En omröstning kan ha en röst per hushåll. Alla i hushållet kan ändra hushållets röst."
