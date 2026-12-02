@@ -17,6 +17,8 @@ public interface IPollService
 
     Task UpdateOptionAsync(string tripId, string pollId, PollOption option, CancellationToken ct = default);
 
+    Task DeleteOptionAsync(string tripId, string pollId, string optionId, CancellationToken ct = default);
+
     /// <summary>Replaces the current user's vote. An empty selection removes the vote.</summary>
     Task<PollVote?> VoteAsync(string tripId, string pollId, IReadOnlyCollection<string> optionIds, string? householdId = null, CancellationToken ct = default);
 

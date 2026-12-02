@@ -21,7 +21,8 @@ Backloggen består av indexfilen `Raski/DevOps/backlog.md` (tabellerna **Öppna*
    - Kontrollera också med filsökning i `Raski/DevOps/items/` att ID:t inte redan finns.
 
 3. **Hämta dagens datum**
-   - Kör `Get-Date -Format yyyy-MM-dd` i terminalen. Gissa aldrig datumet.
+   - Kör `Get-Date -Format yyyy-MM-dd` (PowerShell) eller `date +%F` (bash) i terminalen.
+     Gissa aldrig datumet.
 
 4. **Bestäm typ – fråga användaren**
    - Föreslå en typ (`Funktion`, `Patch`, `Bugg` eller `Utveckling`) med kort motivering och låt
@@ -43,14 +44,15 @@ Backloggen består av indexfilen `Raski/DevOps/backlog.md` (tabellerna **Öppna*
 
 ## ⚠️ KRITISKT: Redigering av tabellen
 
-Tabellen har gått sönder flera gånger för att `oldString` bara matchade **slutet** av en
-rad (t.ex. `| Utveckling | Idé | – | 2026-10-22 |`), vilket raderade ID och titel.
+Tabellen har gått sönder flera gånger för att texten som skulle ersättas (`old_string`) bara
+matchade **slutet** av en rad (t.ex. `| Utveckling | Idé | – | 2026-10-22 |`), vilket raderade
+ID och titel.
 
-- `oldString` och `newString` ska bestå av **hela rader**, från `| [B-XXX](items/...)`
+- `old_string` och `new_string` ska bestå av **hela rader**, från `| [B-XXX](items/...)`
   till sista `|`. Matcha ALDRIG på ett radfragment.
 - Ny rad läggs sist i **Öppna** (nummerordning). Gör så här:
-  - `oldString` = hela sista raden i Öppna + den tomma raden + `## Klara`.
-  - `newString` = samma sista rad oförändrad + den nya raden + tom rad + `## Klara`.
+  - `old_string` = hela sista raden i Öppna + den tomma raden + `## Klara`.
+  - `new_string` = samma sista rad oförändrad + den nya raden + tom rad + `## Klara`.
 - Radformat för Öppna (sex kolumner):
   `| [B-XXX](items/B-XXX-slug.md) | Titel | Typ | Status | Prioritet | Skapad |`
 
@@ -60,7 +62,7 @@ Läs om tabellerna med radnummer och kontrollera:
 
 - [ ] Varje rad börjar med `| [B-XXX](items/B-XXX-....md) |`.
 - [ ] **Öppna** har exakt sex kolumner per rad och är i nummerordning.
-**Klara** är orörd (sex kolumner inkl. Released, senast klar överst).
+- [ ] **Klara** är orörd (sex kolumner inkl. Released, senast klar överst).
 - [ ] Inga rader har försvunnit eller dubblerats jämfört med före ändringen.
 - [ ] Den nya raden länkar till den skapade filen, och typ, status och datum matchar filen.
 

@@ -50,7 +50,7 @@ public readonly record struct HouseholdVoteCheck(string? Message, bool Blocked);
 
 public sealed class PollDraftOption
 {
-    /// <summary>Empty for options not yet saved. Saved options can't be removed.</summary>
+    /// <summary>Empty for options not yet saved. A saved option is removed by clearing its text.</summary>
     public string Id { get; set; } = "";
     public string Text { get; set; } = "";
     public string Key { get; } = Guid.NewGuid().ToString("N");

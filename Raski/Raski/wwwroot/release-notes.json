@@ -1,4 +1,11 @@
 [
+  { "version": "1.1.2", "date": "2026-12-02",
+    "notes": [
+      "Den som skapat en omröstning kan ta bort ett svarsalternativ genom att tömma dess text när omröstningen redigeras.",
+      "Omröstningar som någon i hushållet har besvarat visas inte längre som obesvarade på översikten.",
+      "Du får bekräfta innan en deltagare tas bort från en resa."
+    ]
+  },
   { "version": "1.1.1", "date": "2026-11-27",
     "notes": [
       "En omröstning kan ha en röst per hushåll. Alla i hushållet kan ändra hushållets röst."

@@ -75,10 +75,10 @@ Reglerna ligger i `firestore.rules` i repots rot.
 
 Push till `main` deployar regler och index (`firestore.rules`,
 `firestore.indexes.json`) till produktion innan appen publiceras, och push till
-Produktionsjobbet kräver hemligheten
-`FIREBASE_SERVICE_ACCOUNT_RASKI` (som *environment secret* i `github-pages`)
-`github-deploy`, med rollerna *Firebase Rules Admin*, *Cloud Datastore Index Admin*
-och *Service Usage Consumer*). Misslyckas regeldeployen
+`develop` gör detsamma för testmiljön. Produktionsjobbet kräver hemligheten
+`FIREBASE_SERVICE_ACCOUNT_RASKI` (som *environment secret* i `github-pages`), en
+JSON-nyckel för ett tjänstekonto, t.ex. `github-deploy`, med rollerna *Firebase Rules
+Admin*, *Cloud Datastore Index Admin* och *Service Usage Consumer*. Misslyckas regeldeployen
 publiceras inte appen. Manuell deploy:
 ```powershell
 npm install -g firebase-tools

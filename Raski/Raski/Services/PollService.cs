@@ -27,7 +27,12 @@ public sealed class PollService(FirebaseInterop interop, IAuthService authServic
             var votesTask = interop.QueryAsync<PollVoteDocument>(VotesPath(tripId, poll.Id), ct: ct);
 
             poll.Options = [.. (await optionsTask).Select(o => o.ToModel()).OrderBy(o => o.Order)];
-            poll.Votes = [.. (await votesTask).Select(v => v.ToModel())];
+            // Only the voter may rewrite a vote, so votes can still point at options the creator has removed.
+            var optionIds = poll.Options.Select(o => o.Id).ToHashSet();
+            poll.Votes = [.. (await votesTask)
+                .Select(v => v.ToModel())
+                .Select(v => { v.OptionIds = [.. v.OptionIds.Where(optionIds.Contains)]; return v; })
+                .Where(v => v.OptionIds.Count > 0)];
         }));
 
         return polls
@@ -86,6 +91,9 @@ public sealed class PollService(FirebaseInterop interop, IAuthService authServic
             ["order"] = option.Order,
             ["updatedAt"] = FirestoreFormat.UtcNow()
         }, ct: ct);
+
+    public Task DeleteOptionAsync(string tripId, string pollId, string optionId, CancellationToken ct = default) =>
+        interop.DeleteDocumentAsync($"{OptionsPath(tripId, pollId)}/{optionId}", ct);
 
     public async Task<PollVote?> VoteAsync(string tripId, string pollId, IReadOnlyCollection<string> optionIds, string? householdId = null, CancellationToken ct = default)
     {
