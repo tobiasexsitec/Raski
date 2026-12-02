@@ -17,6 +17,8 @@
 | [B-063](items/B-063-ios-splash-och-google-inloggning-i-installerad-app.md) | iOS-splash och Google-inloggning i installerad app | Funktion | Idé | – | 2026-10-27 |
 | [B-072](items/B-072-snygg-ikon-nar-appen-installeras.md) | Snygg ikon när appen installeras | Bugg | Idé | – | 2026-10-28 |
 | [B-090](items/B-090-push-notiser.md) | Push-notiser | Funktion | Idé | – | 2026-11-25 |
+| [B-096](items/B-096-flytta-repot-till-privat-github-konto.md) | Flytta repot till privat GitHub-konto | Utveckling | Idé | – | 2026-12-02 |
+| [B-097](items/B-097-diskansvariga-pa-maltider.md) | Diskansvariga på måltider | Patch | Idé | – | 2026-12-02 |
 
 ## Klara
 
