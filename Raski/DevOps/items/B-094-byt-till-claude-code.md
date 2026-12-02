@@ -1,9 +1,10 @@
 # B-094: Byt till Claude Code
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Utveckling
 - **Prioritet:** –
 - **Skapad:** 2026-12-02
+- **Klar:** 2026-12-02
 
 ## Beskrivning
 Utvecklingen går över från GitHub Copilot i Visual Studio till Claude Code. Claude Code läser
@@ -16,11 +17,11 @@ Som utvecklare vill jag att Claude Code får samma projektkunskap som Copilot ha
 ändringar följer projektets mönster, versionsregler och backlog-flöde.
 
 ## Acceptanskriterier
-- [ ] `CLAUDE.md` i repots rot importerar `.github/copilot-instructions.md` och beskriver det som
+- [x] `CLAUDE.md` i repots rot importerar `.github/copilot-instructions.md` och beskriver det som
       skiljer för Claude Code (bygge med `dotnet build`, ingen `run_build`).
-- [ ] Skillen `add-backlog-item` ligger i `.claude/skills/` och fungerar med Claude Code.
-- [ ] Copilot-/VS-specifika regler i instruktionsfilen är märkta som sådana.
-- [ ] Text som tappats i instruktionsfilen (Feature, Release, Hotfix, regeln för Klar och
+- [x] Skillen `add-backlog-item` ligger i `.claude/skills/` och fungerar med Claude Code.
+- [x] Copilot-/VS-specifika regler i instruktionsfilen är märkta som sådana.
+- [x] Text som tappats i instruktionsfilen (Feature, Release, Hotfix, regeln för Klar och
       tabellkolumnerna) och i README (deploy av regler) är återställd från git-historiken.
 
 ## Öppna frågor
