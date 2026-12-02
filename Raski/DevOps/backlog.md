@@ -17,12 +17,12 @@
 | [B-063](items/B-063-ios-splash-och-google-inloggning-i-installerad-app.md) | iOS-splash och Google-inloggning i installerad app | Funktion | Idé | – | 2026-10-27 |
 | [B-072](items/B-072-snygg-ikon-nar-appen-installeras.md) | Snygg ikon när appen installeras | Bugg | Idé | – | 2026-10-28 |
 | [B-090](items/B-090-push-notiser.md) | Push-notiser | Funktion | Idé | – | 2026-11-25 |
-| [B-095](items/B-095-bekrafta-innan-deltagare-tas-bort-fran-resa.md) | Bekräfta innan deltagare tas bort från resa | Patch | Pågår | – | 2026-12-02 |
 
 ## Klara
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
+| [B-095](items/B-095-bekrafta-innan-deltagare-tas-bort-fran-resa.md) | Bekräfta innan deltagare tas bort från resa | Patch | – | 2026-12-02 |  |
 | [B-094](items/B-094-byt-till-claude-code.md) | Byt till Claude Code | Utveckling | – | 2026-12-02 |  |
 | [B-093](items/B-093-ta-bort-svarsalternativ-i-omrostning.md) | Ta bort svarsalternativ i omröstning | Patch | – | 2026-11-27 |  |
 | [B-092](items/B-092-en-rost-per-hushall-i-omrostningar.md) | En röst per hushåll i omröstningar | Patch | – | 2026-11-27 | 1.1.1 |

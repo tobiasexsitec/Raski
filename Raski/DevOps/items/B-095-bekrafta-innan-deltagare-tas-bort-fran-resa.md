@@ -1,9 +1,10 @@
 # B-095: Bekräfta innan deltagare tas bort från resa
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Patch
 - **Prioritet:** –
 - **Skapad:** 2026-12-02
+- **Klar:** 2026-12-02
 
 ## Beskrivning
 Knappen **Ta bort** vid en deltagare i deltagarpanelen tar i dag bort personen från resan direkt.
@@ -15,11 +16,11 @@ Som admin för en resa vill jag bekräfta innan en deltagare tas bort så att ja
 någon av misstag.
 
 ## Acceptanskriterier
-- [ ] Klick på **Ta bort** vid en deltagare öppnar en modaldialog med bakgrund i stället för att ta bort direkt.
-- [ ] Dialogen visar deltagarens namn och har knapparna **Ta bort** och **Avbryt**.
-- [ ] **Avbryt** stänger dialogen utan att något ändras.
-- [ ] **Ta bort** tar bort deltagaren och stänger dialogen; vid fel visas felmeddelandet som tidigare.
-- [ ] Dialogen är tillgänglig (`role="dialog"`, `aria-modal`, `aria-labelledby`) och knappen har en `aria-label` med namnet.
+- [x] Klick på **Ta bort** vid en deltagare öppnar en modaldialog med bakgrund i stället för att ta bort direkt.
+- [x] Dialogen visar deltagarens namn och har knapparna **Ta bort** och **Avbryt**.
+- [x] **Avbryt** stänger dialogen utan att något ändras.
+- [x] **Ta bort** tar bort deltagaren och stänger dialogen; vid fel visas felmeddelandet som tidigare.
+- [x] Dialogen är tillgänglig (`role="dialog"`, `aria-modal`, `aria-labelledby`) och knappen har en `aria-label` med namnet.
 
 ## Öppna frågor
 - Inga.
