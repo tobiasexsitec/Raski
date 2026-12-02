@@ -96,3 +96,18 @@
     color: var(--accent-2);
     font-size: 0.9rem;
 }
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3);
+    background: rgb(0 0 0 / 55%);
+}
+
+.dialog {
+    width: min(28rem, 100%);
+}

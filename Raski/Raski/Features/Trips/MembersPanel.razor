@@ -85,7 +85,8 @@
                     {
                         <button type="button"
                                 class="btn btn-danger btn-sm"
-                                @onclick="() => RemoveAsync(member)">
+                                aria-label="Ta bort @member.DisplayName från resan"
+                                @onclick="() => memberToRemove = member">
                             Ta bort
                         </button>
                     }
@@ -182,6 +183,22 @@
     }
 </section>
 
+@if (memberToRemove is not null)
+{
+    <div class="backdrop">
+        <div class="dialog card stack" role="dialog" aria-modal="true" aria-labelledby="remove-member-title">
+            <h3 id="remove-member-title">Ta bort @memberToRemove.DisplayName från resan?</h3>
+            <p>Personen förlorar åtkomsten till resan men kan bjudas in igen senare.</p>
+            <div class="row-inline">
+                <button type="button" class="btn btn-danger" disabled="@isRemoving" @onclick="RemoveAsync">
+                    @(isRemoving ? "Tar bort…" : "Ta bort")
+                </button>
+                <button type="button" class="btn btn-secondary" disabled="@isRemoving" @onclick="() => memberToRemove = null">Avbryt</button>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter, EditorRequired] public string TripId { get; set; } = "";
     [Parameter] public bool IsAdmin { get; set; }
@@ -203,6 +220,8 @@
     private string inviteEmail = "";
     private string inviteName = "";
     private bool isAdding;
+    private TripMember? memberToRemove;
+    private bool isRemoving;
     private string? statusMessage;
     private string? errorMessage;
 
@@ -452,8 +471,14 @@
         }
     }
 
-    private async Task RemoveAsync(TripMember member)
+    private async Task RemoveAsync()
     {
+        if (memberToRemove is not { } member)
+        {
+            return;
+        }
+
+        isRemoving = true;
         errorMessage = null;
 
         try
@@ -467,6 +492,11 @@
         catch (Exception)
         {
             errorMessage = "Kunde inte ta bort deltagaren.";
+        }
+        finally
+        {
+            isRemoving = false;
+            memberToRemove = null;
         }
     }
 
