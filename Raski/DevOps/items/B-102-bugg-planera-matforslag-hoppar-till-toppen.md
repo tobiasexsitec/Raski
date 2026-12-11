@@ -1,6 +1,6 @@
 # B-102: Bugg: Planera matförslag hoppar till toppen och går långsamt
 
-- **Status:** Idé
+- **Status:** Pågår
 - **Typ:** Bugg
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
@@ -20,14 +20,14 @@ Som deltagare vill jag planera ett matförslag där jag står i listan så att j
 leta upp formuläret och kan planera flera förslag snabbt.
 
 ## Acceptanskriterier
-- [ ] Formuläret öppnas direkt vid förslaget man tryckte "Planera" på (eller som en dialog),
-      och fokus hamnar i formuläret.
+- [ ] Formuläret öppnas som en dialog där man står, och fokus hamnar i dialogen. Samma
+      gäller formuläret för nytt och redigerat förslag.
 - [ ] Sidan hoppar inte när formuläret öppnas eller stängs.
 - [ ] Formuläret visas utan märkbar fördröjning efter att man tryckt "Planera".
 - [ ] Trycker man "Avbryt" skapas ingen måltid, även om man hunnit lägga till ansvariga.
 
 ## Öppna frågor
-- Inline vid förslaget eller som modaldialog?
+- Inga.
 
 ## Tekniska noteringar
 - `Features/Meals/MealSuggestionsPanel.razor`: `StartConvert` sätter `convertingMeal`, och
@@ -40,8 +40,19 @@ leta upp formuläret och kan planera flera förslag snabbt.
 - `MealForm` autosparar när ansvariga läggs till eller tas bort (rad ~392–463), så måltiden
   skapas i Firestore innan "Spara". "Avbryt" lämnar då kvar måltiden, och förslaget tas inte
   bort.
+- Fördröjningen när man tryckt "Planera" berodde främst på att formuläret öppnades utanför
+  skärmen. `MealForm` renderas innan hushållen hämtats, så den syns direkt i dialogen.
+  Hushållen läggs till bland ansvariga när de kommit.
+- `MealForm` har parametern `AutoSave`. Den stängs av när ett förslag planeras, så att
+  ingen måltid skapas innan "Spara". Förslaget tas bort ur listan direkt efter sparning,
+  innan borttagningen i Firestore är klar.
+- Bygger på [B-110](B-110-bugg-redigera-ingrediens-oppnas-utom-synhall.md): samma
+  dialogmönster, och Esc i en öppen `AutoComplete`-lista stänger bara listan.
 - Relaterat: [B-087](B-087-forslag-pa-mat.md), [B-103](B-103-planera-matforslag-pa-befintlig-maltid.md).
 
 ## Beslut
 - 2026-12-11: Skapat från önskemål i appen. Önskemålets andra del (befintlig måltid) är
   [B-103](B-103-planera-matforslag-pa-befintlig-maltid.md).
+- 2026-12-11: Användaren valde dialog, samma lösning som
+  [B-110](B-110-bugg-redigera-ingrediens-oppnas-utom-synhall.md). Planera-dialogen stängs
+  inte av ett klick bredvid, eftersom formuläret är långt och lätt att tappa.

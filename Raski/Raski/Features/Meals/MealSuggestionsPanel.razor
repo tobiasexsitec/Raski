@@ -3,7 +3,7 @@
 <section class="card suggestions" aria-labelledby="suggestions-heading">
     <div class="suggestions-header">
         <h2 id="suggestions-heading">Förslag på mat</h2>
-        @if (!isLoading && !isFormOpen)
+        @if (!isLoading)
         {
             <button type="button" class="btn btn-secondary btn-sm" @onclick="StartCreate">+ Förslag</button>
         }
@@ -15,47 +15,11 @@
         <div class="error-banner">@errorMessage</div>
     }
 
-    @if (isFormOpen)
-    {
-        <form class="stack suggestion-form" @onsubmit="SaveAsync">
-            <h3>@(string.IsNullOrEmpty(editingId) ? "Nytt förslag" : "Redigera förslag")</h3>
-            <div class="field">
-                <label for="suggestion-title">Rätt</label>
-                <input id="suggestion-title" type="text" placeholder="Tacos" @bind="title" @bind:event="oninput" />
-            </div>
-            <div class="field">
-                <label for="suggestion-recipe">Receptlänk (valfritt)</label>
-                <input id="suggestion-recipe" type="url" inputmode="url" placeholder="https://…" @bind="recipeUrl" @bind:event="oninput" />
-            </div>
-            <div class="field">
-                <label for="suggestion-comment">Kommentar (valfritt)</label>
-                <textarea id="suggestion-comment" rows="2" @bind="comment" @bind:event="oninput"></textarea>
-            </div>
-            @if (formError is not null)
-            {
-                <div class="error-banner">@formError</div>
-            }
-            <div class="row-inline">
-                <button type="submit" class="btn btn-primary" disabled="@isSaving">@(isSaving ? "Sparar…" : "Spara förslag")</button>
-                <button type="button" class="btn btn-secondary" @onclick="CloseForm">Avbryt</button>
-            </div>
-        </form>
-    }
-
-    @if (converting is not null)
-    {
-        <MealForm Trip="Trip"
-                  Members="Members"
-                  Meal="convertingMeal"
-                  OnSaved="OnConvertedAsync"
-                  OnCancel="() => converting = null" />
-    }
-
     @if (isLoading)
     {
         <p class="muted">Hämtar…</p>
     }
-    else if (suggestions.Count == 0 && !isFormOpen)
+    else if (suggestions.Count == 0)
     {
         <p class="muted">Inga förslag än.</p>
     }
@@ -98,6 +62,64 @@
     }
 </section>
 
+@if (isFormOpen)
+{
+    <div class="backdrop" @onclick="CloseForm">
+        <div class="dialog card"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="suggestion-form-heading"
+             @onclick:stopPropagation="true"
+             @onkeydown="OnFormKeyDown">
+            <form class="stack" @onsubmit="SaveAsync">
+                <h3 id="suggestion-form-heading">@(string.IsNullOrEmpty(editingId) ? "Nytt förslag" : "Redigera förslag")</h3>
+                <div class="field">
+                    <label for="suggestion-title">Rätt</label>
+                    <input id="suggestion-title" type="text" placeholder="Tacos" @ref="titleInput" @bind="title" @bind:event="oninput" />
+                </div>
+                <div class="field">
+                    <label for="suggestion-recipe">Receptlänk (valfritt)</label>
+                    <input id="suggestion-recipe" type="url" inputmode="url" placeholder="https://…" @bind="recipeUrl" @bind:event="oninput" />
+                </div>
+                <div class="field">
+                    <label for="suggestion-comment">Kommentar (valfritt)</label>
+                    <textarea id="suggestion-comment" rows="2" @bind="comment" @bind:event="oninput"></textarea>
+                </div>
+                @if (formError is not null)
+                {
+                    <div class="error-banner">@formError</div>
+                }
+                <div class="row-inline">
+                    <button type="submit" class="btn btn-primary" disabled="@isSaving">@(isSaving ? "Sparar…" : "Spara förslag")</button>
+                    <button type="button" class="btn btn-secondary" @onclick="CloseForm">Avbryt</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+@if (converting is not null)
+{
+    @* No close on backdrop click: the meal form is long and easy to lose by a stray tap. *@
+    <div class="backdrop">
+        <div class="dialog meal-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-label="@($"Planera {converting.Title}")"
+             tabindex="-1"
+             @ref="convertDialog"
+             @onkeydown="OnConvertKeyDown">
+            @* AutoSave off: cancelling must not leave a meal behind for the suggestion. *@
+            <MealForm Trip="Trip"
+                      Members="Members"
+                      Meal="convertingMeal"
+                      AutoSave="false"
+                      OnSaved="OnConvertedAsync"
+                      OnCancel="CancelConvert" />
+        </div>
+    </div>
+}
+
 @if (deleting is not null)
 {
     <div class="backdrop" @onclick="() => deleting = null">
@@ -132,10 +154,14 @@
     private string recipeUrl = "";
     private string comment = "";
     private string? formError;
+    private ElementReference titleInput;
+    private bool focusForm;
 
     private MealSuggestion? deleting;
     private MealSuggestion? converting;
     private Meal? convertingMeal;
+    private ElementReference convertDialog;
+    private bool focusConvert;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -177,12 +203,41 @@
         comment = suggestion.Comment;
         formError = null;
         isFormOpen = true;
+        focusForm = true;
     }
 
     private void CloseForm()
     {
+        if (isSaving)
+        {
+            return;
+        }
+
         isFormOpen = false;
         formError = null;
+    }
+
+    private void OnFormKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            CloseForm();
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (focusForm && isFormOpen)
+        {
+            focusForm = false;
+            await titleInput.FocusAsync();
+        }
+
+        if (focusConvert && converting is not null)
+        {
+            focusConvert = false;
+            await convertDialog.FocusAsync();
+        }
     }
 
     private async Task SaveAsync()
@@ -216,7 +271,7 @@
                 Comment = comment
             });
 
-            CloseForm();
+            isFormOpen = false;
             await LoadAsync();
         }
         catch (Exception)
@@ -268,6 +323,21 @@
             RecipeUrl = suggestion.RecipeUrl,
             Comment = suggestion.Comment
         };
+        focusConvert = true;
+    }
+
+    private void CancelConvert()
+    {
+        converting = null;
+        convertingMeal = null;
+    }
+
+    private void OnConvertKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            CancelConvert();
+        }
     }
 
     private async Task OnConvertedAsync()
@@ -278,8 +348,10 @@
         }
 
         var suggestionId = converting.Id;
-        converting = null;
-        convertingMeal = null;
+        CancelConvert();
+
+        // Drop it from the list right away instead of waiting for the delete and reload.
+        suggestions = [.. suggestions.Where(s => s.Id != suggestionId)];
 
         try
         {

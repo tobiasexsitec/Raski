@@ -257,6 +257,12 @@
     [Parameter] public EventCallback OnSaved { get; set; }
     [Parameter] public EventCallback OnCancel { get; set; }
 
+    /// <summary>
+    /// Saves the meal in the background when responsibles or rows are added. Turn it off when
+    /// "Avbryt" must leave nothing behind.
+    /// </summary>
+    [Parameter] public bool AutoSave { get; set; } = true;
+
     private sealed class IngredientRow
     {
         public string IngredientId { get; set; } = "";
@@ -448,6 +454,11 @@
     // Saves are serialized so a quick series of picks can't create the meal twice.
     private async Task AutoSaveAsync()
     {
+        if (!AutoSave)
+        {
+            return;
+        }
+
         if (isSaving)
         {
             autoSaveQueued = true;
@@ -470,7 +481,11 @@
         }
 
         // Silent save: an incomplete meal is not created, the row is just added.
-        await PersistAsync(silent: true);
+        if (AutoSave)
+        {
+            await PersistAsync(silent: true);
+        }
+
         AddRow();
     }
 
