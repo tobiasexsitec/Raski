@@ -9,6 +9,10 @@ status och Released, och användaren ser den under "Mina önskemål" på Om Rask
 raden om objektet inte kommer från något önskemål. Önskemål som avböjs registreras i
 [onskemal-avbojda.md](onskemal-avbojda.md).
 
+Raden **Önskat av** visar vem som skickade in önskemålen, i samma ordning som id:na. Namnet
+står på raden `Från:` i den kopierade texten. Skriv bara namn, aldrig e-post: repot är publikt.
+Ta bort raden om inget namn finns.
+
 ```markdown
 # B-XXX: Titel
 
@@ -18,6 +22,7 @@ raden om objektet inte kommer från något önskemål. Önskemål som avböjs re
 - **Skapad:** ÅÅÅÅ-MM-DD
 - **Klar:** ÅÅÅÅ-MM-DD (läggs till när objektet blir Klar)
 - **Önskemål:** <id>, <id> (bara när objektet kommer från önskemål i appen)
+- **Önskat av:** <namn>, <namn> (avsändarna till önskemålen ovan, i samma ordning)
 
 ## Beskrivning
 Vad och varför.

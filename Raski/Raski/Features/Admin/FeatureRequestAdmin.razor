@@ -108,12 +108,17 @@ else
 
     private async Task CopyAsync(FeatureRequest request)
     {
+        // Only the name: the backlog it gets pasted into lives in a public repo.
+        var from = string.IsNullOrWhiteSpace(request.CreatedByName)
+            ? ""
+            : $"{Environment.NewLine}Från: {request.CreatedByName.Trim()}";
+
         var text = $"""
             Önskemål {request.Id}
             Titel: {request.Title}
             Beskrivning: {request.Description}
             Inskickat: {request.CreatedAt?.ToLocalTime().ToString("yyyy-MM-dd")}
-            """;
+            """ + from;
 
         try
         {
