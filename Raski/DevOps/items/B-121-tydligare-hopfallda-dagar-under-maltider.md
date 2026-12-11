@@ -1,0 +1,47 @@
+# B-121: Tydligare hopfällda dagar under Måltider
+
+- **Status:** Idé
+- **Typ:** Patch
+- **Prioritet:** –
+- **Skapad:** 2026-12-11
+
+## Beskrivning
+När alla dagar är hopfällda på fliken Måltider syns det dåligt vad som är planerat på de olika
+dagarna. Datumet i dagrubriken tar mer fokus än själva maten, som bara visas som en dämpad
+sammanfattningsrad under. Det är bakvänt: i hopfällt läge är det måltiderna man vill överblicka.
+Designen av de hopfällda dagarna ska göras om så att det planerade (måltider och ansvariga) står
+i fokus och datumet blir en sekundär rubrik.
+
+## User story
+Som deltagare vill jag snabbt se vad som är planerat varje dag när dagarna är hopfällda, så att
+jag får överblick över resans måltider utan att fälla ut dagarna.
+
+## Acceptanskriterier
+- [ ] I en hopfälld dag är måltiderna (typ, titel, ansvarig) det som syns tydligast; datumet är
+      visuellt underordnat.
+- [ ] Det är lätt att se skillnad på dagar som har planerade måltider och dagar som saknar dem.
+- [ ] Informationen från B-120 (ansvariga, fetstil för mina måltider, taggen "Du lagar") finns
+      kvar och är lika tydlig.
+- [ ] Fungerar bra på mobil och i mörkt tema, och använder designsystemets tokens och klasser.
+- [ ] Utfällda dagar och knappen "Fäll ihop alla/Fäll ut alla" fungerar som i dag.
+- [ ] Tillgängligheten är oförändrad eller bättre (rubriknivåer, `aria-expanded`, fokus).
+
+## Öppna frågor
+- Hur ska måltiderna visas i hopfällt läge: en rad per måltid i stället för en lång
+  sammanfattningsrad med "·"?
+- Ska datumet visas kompaktare (t.ex. "Fre 12/12") och kanske bredvid måltiderna i stället för
+  som rubrik ovanför?
+- Hur visas en dag utan planerade måltider – kort text som "Inget planerat" eller ännu mer
+  nedtonat?
+- Ska samma grepp användas för förslagspanelen när den är hopfälld?
+
+## Tekniska noteringar
+- Berör `Features/Meals/MealList.razor` (dagrubriken `day-header` och `day-summary`, `Summarize`)
+  och `MealList.razor.css`.
+- Bygger vidare på B-108 (fäll ihop förslag och dagar) och B-120 (ansvarig när dagen är
+  hopfälld).
+- Ingen ändring av datamodell eller Firestore-regler.
+
+## Beslut
+- 2026-12-11: Typ föreslagen som Patch (förbättring användaren märker). Inte bekräftad av
+  användaren ännu.
