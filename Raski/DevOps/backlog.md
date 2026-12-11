@@ -30,6 +30,7 @@
 | [B-107](items/B-107-flikarna-pa-resan-alltid-synliga.md) | Flikarna på resan alltid synliga | Patch | Idé | – | 2026-12-11 |
 | [B-108](items/B-108-fall-ihop-forslag-och-dagar-under-maltider.md) | Fäll ihop förslag och dagar under Måltider | Patch | Idé | – | 2026-12-11 |
 | [B-109](items/B-109-du-lagar-x-maltider-visar-mina-maltider.md) | "Du lagar X måltider" visar mina måltider | Patch | Idé | – | 2026-12-11 |
+| [B-110](items/B-110-bugg-redigera-ingrediens-oppnas-utom-synhall.md) | Bugg: Redigera ingrediens öppnas utom synhåll | Bugg | Pågår | – | 2026-12-11 |
 
 ## Klara
 
