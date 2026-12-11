@@ -18,6 +18,26 @@
     font-weight: 600;
 }
 
+.show-more {
+    margin-top: var(--space-2);
+}
+
+/* Shows the first rows in full and half of the next one, faded out like Fika/snacks and Övrigt. */
+.breakfast-list.collapsed {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.breakfast-list.collapsed li:nth-child(5) {
+    max-height: 0.75rem;
+    overflow: hidden;
+}
+
+.breakfast-list.collapsed li:nth-child(n + 6) {
+    display: none;
+}
+
 .ingredients {
     margin: var(--space-4) 0 0 0;
     padding: var(--space-3);

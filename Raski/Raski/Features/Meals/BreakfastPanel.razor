@@ -106,7 +106,7 @@
         else
         {
             <p class="muted">Totalt för @Travelers resenärer och @Days dagar:</p>
-            <ul class="breakfast-list">
+            <ul class="breakfast-list @(IsCollapsed ? "collapsed" : "")" id="breakfast-list">
                 @foreach (var ingredient in breakfast.Ingredients)
                 {
                     <li>
@@ -116,6 +116,17 @@
                     </li>
                 }
             </ul>
+
+            @if (breakfast.Ingredients.Count > CollapsedCount)
+            {
+                <button type="button"
+                        class="btn btn-primary btn-sm show-more"
+                        aria-expanded="@(isExpanded ? "true" : "false")"
+                        aria-controls="breakfast-list"
+                        @onclick="() => isExpanded = !isExpanded">
+                    @(isExpanded ? "Visa mindre" : $"Visa mer ({breakfast.Ingredients.Count - CollapsedCount})")
+                </button>
+            }
         }
     }
 </section>
@@ -140,8 +151,13 @@
     private Breakfast breakfast = new();
     private bool isLoading = true;
     private bool isEditing;
+    private bool isExpanded;
     private bool isSaving;
     private string? errorMessage;
+
+    private const int CollapsedCount = 4;
+
+    private bool IsCollapsed => !isExpanded && breakfast.Ingredients.Count > CollapsedCount;
 
     private int Travelers => Trip.MemberUids.Count;
     private int Days => Trip.Days().Count();

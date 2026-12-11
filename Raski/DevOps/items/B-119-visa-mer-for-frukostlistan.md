@@ -1,6 +1,6 @@
 # B-119: Visa mer för frukostlistan
 
-- **Status:** Idé
+- **Status:** Pågår
 - **Typ:** Patch
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
