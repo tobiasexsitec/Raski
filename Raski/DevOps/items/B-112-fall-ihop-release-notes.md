@@ -1,9 +1,10 @@
 # B-112: Fäll ihop release notes
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Patch
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 Release notes på Om Raski™ har blivit väldigt långa efter många releaser, så att resten av
@@ -16,11 +17,11 @@ Som användare vill jag se de senaste nyheterna utan att behöva scrolla förbi 
 releaser, så att jag snabbt hittar det som är nytt och resten av sidan.
 
 ## Acceptanskriterier
-- [ ] De tre senaste releaserna visas som standard.
-- [ ] Finns fler releaser visas knappen "Visa mer (N)", där N är antalet dolda releaser.
-- [ ] Knappen visar alla releaser och byter text till "Visa mindre", som fäller ihop igen.
-- [ ] Knappen har `aria-expanded` och `aria-controls` mot listan.
-- [ ] Har sidan tre eller färre releaser visas ingen knapp.
+- [x] De tre senaste releaserna visas som standard.
+- [x] Finns fler releaser visas knappen "Visa mer (N)", där N är antalet dolda releaser.
+- [x] Knappen visar alla releaser och byter text till "Visa mindre", som fäller ihop igen.
+- [x] Knappen har `aria-expanded` och `aria-controls` mot listan.
+- [x] Har sidan tre eller färre releaser visas ingen knapp.
 
 ## Öppna frågor
 - –
