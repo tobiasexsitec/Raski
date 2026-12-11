@@ -23,7 +23,8 @@ Som deltagare vill jag kunna fälla ihop förslagen och dagarna under Måltider 
 - [ ] "Förslag på mat" kan fällas ihop och ut. Ihopfällt visas rubriken och antalet förslag.
 - [ ] Varje dag kan fällas ihop och ut. Ihopfälld visar dagen en kort sammanfattning, t.ex.
       måltidernas typ och titel.
-- [ ] Det går att fälla ihop och ut alla dagar på en gång.
+- [ ] Det går att fälla ihop och ut allt på en gång (både "Förslag på mat" och alla dagar)
+      med knappen "Fäll ihop alla"/"Fäll ut alla".
 - [ ] Användarens val (ihopfällt/utfällt) kommas ihåg per enhet och resa.
 - [ ] Passerade dagar är ihopfällda från början, om användaren inte själv har fällt ut dem.
 - [ ] Dagens och kommande dagar samt "Förslag på mat" är utfällda från början.
@@ -49,3 +50,6 @@ Som deltagare vill jag kunna fälla ihop förslagen och dagarna under Måltider 
   början. Ingen snabbnavigering till en viss dag (inga datumknappar).
 - 2026-12-11: Dagens och kommande dagar samt "Förslag på mat" är utfällda från början, så att
   inget som ska lagas eller planeras göms. Bara uttryckliga val sparas.
+- 2026-12-11: Efter test: knappen fäller ihop och ut även "Förslag på mat", inte bara dagarna,
+  och heter "Fäll ihop alla"/"Fäll ut alla". Rättas inom B-108 eftersom objektet inte är
+  släppt.

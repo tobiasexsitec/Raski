@@ -8,7 +8,7 @@
 
 <section class="meals">
     @{
-        var allDaysCollapsed = Trip.Days().All(IsDayCollapsed);
+        var allCollapsed = IsSuggestionsCollapsed && Trip.Days().All(IsDayCollapsed);
     }
     <div class="page-header">
         <h2>Måltider</h2>
@@ -16,14 +16,14 @@
         {
             <span class="muted">@errorMessage</span>
         }
-        <button type="button" class="btn btn-secondary btn-sm" @onclick="() => SetAllDaysCollapsedAsync(!allDaysCollapsed)">
-            @(allDaysCollapsed ? "Fäll ut alla dagar" : "Fäll ihop alla dagar")
+        <button type="button" class="btn btn-secondary btn-sm" @onclick="() => SetAllCollapsedAsync(!allCollapsed)">
+            @(allCollapsed ? "Fäll ut alla" : "Fäll ihop alla")
         </button>
     </div>
 
     <MealSuggestionsPanel Trip="Trip"
                           Members="members"
-                          Collapsed="IsCollapsed(SuggestionsKey, defaultCollapsed: false)"
+                          Collapsed="IsSuggestionsCollapsed"
                           CollapsedChanged="collapsed => SetCollapsedAsync([SuggestionsKey], collapsed)" />
 
     @foreach (var day in Trip.Days())
@@ -193,8 +193,10 @@
     private bool IsDayCollapsed(DateOnly day) =>
         IsCollapsed(DayKey(day), defaultCollapsed: day < DateOnly.FromDateTime(DateTime.Today));
 
-    private Task SetAllDaysCollapsedAsync(bool collapsed) =>
-        SetCollapsedAsync(Trip.Days().Select(DayKey), collapsed);
+    private bool IsSuggestionsCollapsed => IsCollapsed(SuggestionsKey, defaultCollapsed: false);
+
+    private Task SetAllCollapsedAsync(bool collapsed) =>
+        SetCollapsedAsync([SuggestionsKey, .. Trip.Days().Select(DayKey)], collapsed);
 
     private async Task SetCollapsedAsync(IEnumerable<string> keys, bool collapsed)
     {
