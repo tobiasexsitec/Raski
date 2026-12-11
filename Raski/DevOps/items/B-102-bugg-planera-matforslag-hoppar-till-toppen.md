@@ -1,9 +1,10 @@
 # B-102: Bugg: Planera matförslag hoppar till toppen och går långsamt
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Bugg
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 - **Önskemål:** s8VdUzWdJVQgS2anPYAF
 
 ## Beskrivning

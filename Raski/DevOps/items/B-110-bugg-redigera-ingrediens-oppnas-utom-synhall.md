@@ -1,9 +1,10 @@
 # B-110: Bugg: Redigera ingrediens öppnas utom synhåll
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Bugg
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 I det globala ingrediensregistret (`/ingredienser`) öppnas formuläret högst upp på sidan
