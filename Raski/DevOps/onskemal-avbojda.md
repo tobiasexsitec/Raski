@@ -13,3 +13,4 @@ kommer den aldrig med i appen. Repot kan vara publikt, så skriv motiveringen me
 
 | Önskemål | Motivering | Visa motivering |
 | --- | --- | --- |
+| 8NsGbXlXdIP7qlJz6J3j | Testinlägg när funktionen byggdes. | nej |

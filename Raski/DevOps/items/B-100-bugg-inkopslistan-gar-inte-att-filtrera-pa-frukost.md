@@ -4,6 +4,7 @@
 - **Typ:** Bugg
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Önskemål:** KhtRmMZ3ne6Gt3HbJRuw
 
 ## Beskrivning
 När man lägger till varor på resans frukost och sedan filtrerar inköpslistan på taggen

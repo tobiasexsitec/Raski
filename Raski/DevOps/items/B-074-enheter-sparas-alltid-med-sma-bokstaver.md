@@ -5,6 +5,7 @@
 - **Prioritet:** –
 - **Skapad:** 2026-10-28
 - **Klar:** 2026-10-28
+- **Önskemål:** TbC92NozZZmVynswxMiE
 
 ## Beskrivning
 När man sparar en enhet ska den alltid sparas med små bokstäver, så att t.ex. "St", "ST" och "st" inte blir olika enheter och så att enheterna visas enhetligt i appen.

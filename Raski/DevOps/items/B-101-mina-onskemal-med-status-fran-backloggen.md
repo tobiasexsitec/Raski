@@ -4,6 +4,7 @@
 - **Typ:** Funktion
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Önskemål:** bh2WLqDzgn81OxXSz1vX
 
 ## Beskrivning
 Från användarfeedback: "En sammanställning längst ner av inskickade önskemål, så att man
