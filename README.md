@@ -69,6 +69,15 @@ git config core.hooksPath .githooks
 | `fix` | Buggfix | patch (`0.4.2` → `0.4.3`) |
 | `chore`, `docs`, `refactor`, `style`, `test`, `build`, `ci` | Utvecklarändringar | ingen höjning |
 
+Samma `core.hooksPath` aktiverar också en `pre-push`-hook som kör
+`tools/backlog-check/check.mjs`. Den stoppar en push där backloggen är trasig eller där ett
+backlog-ID redan används av ett annat objekt på `develop`. Samma kontroll körs i CI
+(`backlog-check.yml`). Nästa lediga ID får du med:
+
+```powershell
+node tools/backlog-check/check.mjs --next-id
+```
+
 ## Deploya security rules
 
 Reglerna ligger i `firestore.rules` i repots rot.

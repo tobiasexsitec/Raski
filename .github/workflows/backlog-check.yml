@@ -1,0 +1,24 @@
+name: Backlog check
+
+# Catches duplicate backlog ids and broken tables that got past the pre-push hook (B-116).
+# On a pull request the checkout is the merge with develop, so two items with the same id
+# show up as duplicates in one tree.
+on:
+  pull_request:
+    branches: [ develop ]
+  push:
+    branches: [ develop ]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check backlog
+        run: node tools/backlog-check/check.mjs --against origin/develop

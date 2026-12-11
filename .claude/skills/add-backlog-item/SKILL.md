@@ -17,8 +17,12 @@ Backloggen består av indexfilen `Raski/DevOps/backlog.md` (tabellerna **Öppna*
    - Läs `Raski/DevOps/mall.md`.
 
 2. **Ta fram ID**
-   - Nästa ID = högsta ID i **båda** tabellerna + 1, formaterat `B-XXX` (tre siffror).
-   - Kontrollera också med filsökning i `Raski/DevOps/items/` att ID:t inte redan finns.
+   - Kör `node tools/backlog-check/check.mjs --next-id` från repots rot. Det ger nästa lediga
+	 ID utifrån `origin/develop`, alla brancher och alla lokala worktrees (även filer som inte
+	 är committade), så att två sessioner inte tar samma ID. Räkna inte fram ID:t själv från
+	 tabellerna; de visar bara den egna mappen.
+   - Committa och pusha objektet så snart det går, så att andra sessioner ser ID:t.
+	 `.githooks/pre-push` och arbetsflödet `backlog-check.yml` stoppar ett ID som ändå krockar.
 
 3. **Hämta dagens datum**
    - Kör `Get-Date -Format yyyy-MM-dd` (PowerShell) eller `date +%F` (bash) i terminalen.

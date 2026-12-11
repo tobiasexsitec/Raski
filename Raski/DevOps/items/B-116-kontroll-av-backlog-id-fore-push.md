@@ -16,18 +16,18 @@ Som utvecklare vill jag att ett dubblerat backlog-id stoppas innan det hamnar p�
 att backloggen och kopplingen till önskemål inte går sönder.
 
 ## Acceptanskriterier
-- [ ] Skriptet `tools/backlog-check/check.mjs` kontrollerar en commit: inga dubblerade id i
+- [x] Skriptet `tools/backlog-check/check.mjs` kontrollerar en commit: inga dubblerade id i
       `items/` eller i tabellerna, varje rad länkar till en fil som finns och har samma id, varje
       fil finns i exakt en tabell och tabellerna har rätt antal kolumner.
-- [ ] Med `--against origin/develop` stoppas ett id som grenen har lagt till om `develop` har
+- [x] Med `--against origin/develop` stoppas ett id som grenen har lagt till om `develop` har
       lagt till samma id med en annan fil sedan grenen skapades. Ett objekt som bara bytt namn
       räknas inte som krock.
-- [ ] `--next-id` skriver ut nästa lediga id utifrån `origin/develop`, alla fjärrbrancher och
+- [x] `--next-id` skriver ut nästa lediga id utifrån `origin/develop`, alla fjärrbrancher och
       alla lokala worktrees (även filer som inte är committade).
-- [ ] `.githooks/pre-push` kör kontrollen mot `origin/develop` för varje gren som pushas.
-- [ ] Ett GitHub-arbetsflöde kör kontrollen på pull requests mot `develop` och på push till
+- [x] `.githooks/pre-push` kör kontrollen mot `origin/develop` för varje gren som pushas.
+- [x] Ett GitHub-arbetsflöde kör kontrollen på pull requests mot `develop` och på push till
       `develop`.
-- [ ] Skillen `add-backlog-item` tar fram id:t med `--next-id`.
+- [x] Skillen `add-backlog-item` tar fram id:t med `--next-id`.
 
 ## Öppna frågor
 - Inga.
