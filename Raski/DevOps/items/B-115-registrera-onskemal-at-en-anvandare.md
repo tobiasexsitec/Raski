@@ -1,9 +1,10 @@
 # B-115: Registrera önskemål åt en användare
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Utveckling
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 Önskemål kommer ibland in muntligt i stället för via formuläret i appen. I dag kan bara
@@ -17,16 +18,16 @@ Som admin vill jag kunna registrera ett önskemål som jag fått muntligt åt de
 så att hen kan följa statusen i appen som om hen hade skickat in det själv.
 
 ## Acceptanskriterier
-- [ ] På `/admin/onskemal` finns knappen "Registrera önskemål" som öppnar en modaldialog
+- [x] På `/admin/onskemal` finns knappen "Registrera önskemål" som öppnar en modaldialog
       (`aria-modal`, med bakgrund).
-- [ ] I dialogen väljer man användare bland appens användare och fyller i titel och beskrivning,
+- [x] I dialogen väljer man användare bland appens användare och fyller i titel och beskrivning,
       med samma gränser som i det vanliga formuläret (titel 1–200 tecken, beskrivning högst 5000).
-- [ ] Önskemålet sparas med den valda användarens uid, namn och e-post som avsändare, och dyker
+- [x] Önskemålet sparas med den valda användarens uid, namn och e-post som avsändare, och dyker
       upp överst i listan direkt efter att det sparats.
-- [ ] Dokumentet får `registeredByUid` med adminens uid, så att det syns att det registrerats åt
+- [x] Dokumentet får `registeredByUid` med adminens uid, så att det syns att det registrerats åt
       någon.
-- [ ] Önskemålet syns under "Mina önskemål" för den valda användaren.
-- [ ] `firestore.rules` låter en global admin skapa önskemål med en annan användares uid; vanliga
+- [x] Önskemålet syns under "Mina önskemål" för den valda användaren.
+- [x] `firestore.rules` låter en global admin skapa önskemål med en annan användares uid; vanliga
       användare kan fortfarande bara skapa med sitt eget uid och kan inte sätta
       `registeredByUid`.
 
@@ -50,3 +51,4 @@ så att hen kan följa statusen i appen som om hen hade skickat in det själv.
 - 2026-12-11: Typen Utveckling är bekräftad, eftersom bara admins ser funktionen.
 - 2026-12-11: Det första önskemålet som registreras på det här sättet blir drag och släpp i
   frukosten (B-114).
+- 2026-12-11: Provat i testmiljön och klart.

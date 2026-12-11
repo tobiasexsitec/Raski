@@ -28,12 +28,12 @@
 | [B-107](items/B-107-flikarna-pa-resan-alltid-synliga.md) | Flikarna på resan alltid synliga | Patch | Idé | – | 2026-12-11 |
 | [B-109](items/B-109-du-lagar-x-maltider-visar-mina-maltider.md) | "Du lagar X måltider" visar mina måltider | Patch | Idé | – | 2026-12-11 |
 | [B-114](items/B-114-dra-och-slapp-ingredienser-i-frukosten.md) | Dra och släpp ingredienser i frukosten | Patch | Idé | – | 2026-12-11 |
-| [B-115](items/B-115-registrera-onskemal-at-en-anvandare.md) | Registrera önskemål åt en användare | Utveckling | Pågår | – | 2026-12-11 |
 
 ## Klara
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
+| [B-115](items/B-115-registrera-onskemal-at-en-anvandare.md) | Registrera önskemål åt en användare | Utveckling | – | 2026-12-11 | |
 | [B-113](items/B-113-visa-vem-som-skickat-in-onskemalet.md) | Visa vem som skickat in önskemålet | Utveckling | – | 2026-12-11 | |
 | [B-112](items/B-112-fall-ihop-release-notes.md) | Fäll ihop release notes | Patch | – | 2026-12-11 | 1.2.0 |
 | [B-108](items/B-108-fall-ihop-forslag-och-dagar-under-maltider.md) | Fäll ihop förslag och dagar under Måltider | Patch | – | 2026-12-11 | 1.2.0 |
