@@ -21,6 +21,7 @@
 | [B-097](items/B-097-diskansvariga-pa-maltider.md) | Diskansvariga på måltider | Patch | Idé | – | 2026-12-02 |
 | [B-098](items/B-098-aktivitetslogg-pa-resan.md) | Aktivitetslogg på resan | Funktion | Idé | – | 2026-12-06 |
 | [B-099](items/B-099-bugg-reducerad-rorelse-galler-aldrig.md) | Bugg: Reducerad rörelse gäller aldrig | Bugg | Idé | – | 2026-12-07 |
+| [B-100](items/B-100-bugg-inkopslistan-gar-inte-att-filtrera-pa-frukost.md) | Bugg: Inköpslistan går inte att filtrera på frukost | Bugg | Pågår | – | 2026-12-11 |
 | [B-101](items/B-101-mina-onskemal-med-status-fran-backloggen.md) | Mina önskemål med status från backloggen | Funktion | Idé | – | 2026-12-11 |
 
 ## Klara
