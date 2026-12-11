@@ -33,10 +33,10 @@
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
-| [B-117](items/B-117-bugg-maltid-tas-bort-utan-bekraftelse.md) | Bugg: Måltid tas bort utan bekräftelse | Bugg | Hög | 2026-12-11 | |
-| [B-116](items/B-116-kontroll-av-backlog-id-fore-push.md) | Kontroll av backlog-id före push | Utveckling | – | 2026-12-11 | |
-| [B-115](items/B-115-registrera-onskemal-at-en-anvandare.md) | Registrera önskemål åt en användare | Utveckling | – | 2026-12-11 | |
-| [B-113](items/B-113-visa-vem-som-skickat-in-onskemalet.md) | Visa vem som skickat in önskemålet | Utveckling | – | 2026-12-11 | |
+| [B-117](items/B-117-bugg-maltid-tas-bort-utan-bekraftelse.md) | Bugg: Måltid tas bort utan bekräftelse | Bugg | Hög | 2026-12-11 | 1.2.1 |
+| [B-116](items/B-116-kontroll-av-backlog-id-fore-push.md) | Kontroll av backlog-id före push | Utveckling | – | 2026-12-11 | 1.2.1 |
+| [B-115](items/B-115-registrera-onskemal-at-en-anvandare.md) | Registrera önskemål åt en användare | Utveckling | – | 2026-12-11 | 1.2.1 |
+| [B-113](items/B-113-visa-vem-som-skickat-in-onskemalet.md) | Visa vem som skickat in önskemålet | Utveckling | – | 2026-12-11 | 1.2.1 |
 | [B-112](items/B-112-fall-ihop-release-notes.md) | Fäll ihop release notes | Patch | – | 2026-12-11 | 1.2.0 |
 | [B-108](items/B-108-fall-ihop-forslag-och-dagar-under-maltider.md) | Fäll ihop förslag och dagar under Måltider | Patch | – | 2026-12-11 | 1.2.0 |
 | [B-111](items/B-111-en-worktree-per-backlog-objekt.md) | En worktree per backlog-objekt | Utveckling | – | 2026-12-11 | 1.2.0 |

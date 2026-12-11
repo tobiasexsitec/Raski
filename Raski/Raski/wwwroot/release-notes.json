@@ -1,4 +1,9 @@
 [
+  { "version": "1.2.1", "date": "2026-12-11",
+    "notes": [
+      "Du får bekräfta innan en måltid tas bort."
+    ]
+  },
   { "version": "1.2.0", "date": "2026-12-11",
     "highlights": [
       "Mina önskemål: på Om Raski™ ser du de önskemål du har skickat in och hur långt de har kommit, så att du inte skickar samma sak två gånger.",
