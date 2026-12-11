@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -28,6 +29,36 @@ public sealed class FeatureRequestService(FirebaseInterop interop, IAuthService 
             createdByEmail = user.Email,
             createdAt = FirestoreFormat.UtcNow()
         }, ct);
+    }
+
+    public async Task<FeatureRequest> SubmitForUserAsync(UserProfile user, string title, string description, CancellationToken ct = default)
+    {
+        var admin = authService.Current ?? throw new InvalidOperationException("Ingen inloggad användare.");
+
+        var request = new FeatureRequest
+        {
+            Title = title.Trim(),
+            Description = description.Trim(),
+            CreatedByUid = user.Uid,
+            CreatedByName = user.DisplayName,
+            CreatedByEmail = user.Email,
+            CreatedAt = DateTimeOffset.UtcNow,
+            RegisteredByUid = admin.Uid
+        };
+
+        // The security rules only accept another user's uid from a global admin who signs the request.
+        request.Id = await interop.AddDocumentAsync(Collection, new
+        {
+            title = request.Title,
+            description = request.Description,
+            createdByUid = request.CreatedByUid,
+            createdByName = request.CreatedByName,
+            createdByEmail = request.CreatedByEmail,
+            createdAt = request.CreatedAt.Value.ToString("O", CultureInfo.InvariantCulture),
+            registeredByUid = request.RegisteredByUid
+        }, ct);
+
+        return request;
     }
 
     public async Task<IReadOnlyList<FeatureRequest>> GetAllAsync(CancellationToken ct = default) =>

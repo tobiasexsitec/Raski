@@ -118,6 +118,7 @@ internal sealed class FeatureRequestDocument
     [JsonPropertyName("createdByName")] public string? CreatedByName { get; set; }
     [JsonPropertyName("createdByEmail")] public string? CreatedByEmail { get; set; }
     [JsonPropertyName("createdAt")] public string? CreatedAt { get; set; }
+    [JsonPropertyName("registeredByUid")] public string? RegisteredByUid { get; set; }
 
     public FeatureRequest ToModel() => new()
     {
@@ -127,6 +128,7 @@ internal sealed class FeatureRequestDocument
         CreatedByUid = CreatedByUid ?? "",
         CreatedByName = CreatedByName ?? "",
         CreatedByEmail = CreatedByEmail ?? "",
+        RegisteredByUid = RegisteredByUid ?? "",
         CreatedAt = DateTimeOffset.TryParse(CreatedAt, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var at)
             ? at
             : null

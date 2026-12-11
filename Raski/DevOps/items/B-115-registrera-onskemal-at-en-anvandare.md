@@ -1,6 +1,6 @@
 # B-115: Registrera önskemål åt en användare
 
-- **Status:** Idé
+- **Status:** Pågår
 - **Typ:** Utveckling
 - **Prioritet:** –
 - **Skapad:** 2026-12-11

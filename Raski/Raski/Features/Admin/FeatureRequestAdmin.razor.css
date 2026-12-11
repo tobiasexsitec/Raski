@@ -28,3 +28,28 @@
     font-size: 0.8rem;
     user-select: all;
 }
+
+/* The backdrop scrolls instead of the dialog so a tall dialog stays reachable on small screens. */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    padding: var(--space-3);
+    background: rgb(0 0 0 / 55%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.dialog {
+    width: min(28rem, 100%);
+    margin: auto;
+}
+
+.dialog h2 {
+    margin: 0;
+}
+
+.dialog p {
+    margin: 0;
+}
