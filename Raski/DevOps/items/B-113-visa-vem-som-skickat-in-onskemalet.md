@@ -1,9 +1,10 @@
 # B-113: Visa vem som skickat in önskemålet
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Utveckling
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 Backlog-objekt som kommer från önskemål i appen visar bara önskemålets id, inte vem som skickade
