@@ -32,13 +32,13 @@
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
-| [B-112](items/B-112-fall-ihop-release-notes.md) | Fäll ihop release notes | Patch | – | 2026-12-11 | |
-| [B-108](items/B-108-fall-ihop-forslag-och-dagar-under-maltider.md) | Fäll ihop förslag och dagar under Måltider | Patch | – | 2026-12-11 | |
-| [B-111](items/B-111-en-worktree-per-backlog-objekt.md) | En worktree per backlog-objekt | Utveckling | – | 2026-12-11 | |
-| [B-100](items/B-100-bugg-inkopslistan-gar-inte-att-filtrera-pa-frukost.md) | Bugg: Inköpslistan går inte att filtrera på frukost | Bugg | – | 2026-12-11 | |
-| [B-110](items/B-110-bugg-redigera-ingrediens-oppnas-utom-synhall.md) | Bugg: Redigera ingrediens öppnas utom synhåll | Bugg | – | 2026-12-11 | |
-| [B-102](items/B-102-bugg-planera-matforslag-hoppar-till-toppen.md) | Bugg: Planera matförslag hoppar till toppen och går långsamt | Bugg | – | 2026-12-11 | |
-| [B-101](items/B-101-mina-onskemal-med-status-fran-backloggen.md) | Mina önskemål med status från backloggen | Funktion | – | 2026-12-11 | |
+| [B-112](items/B-112-fall-ihop-release-notes.md) | Fäll ihop release notes | Patch | – | 2026-12-11 | 1.2.0 |
+| [B-108](items/B-108-fall-ihop-forslag-och-dagar-under-maltider.md) | Fäll ihop förslag och dagar under Måltider | Patch | – | 2026-12-11 | 1.2.0 |
+| [B-111](items/B-111-en-worktree-per-backlog-objekt.md) | En worktree per backlog-objekt | Utveckling | – | 2026-12-11 | 1.2.0 |
+| [B-100](items/B-100-bugg-inkopslistan-gar-inte-att-filtrera-pa-frukost.md) | Bugg: Inköpslistan går inte att filtrera på frukost | Bugg | – | 2026-12-11 | 1.2.0 |
+| [B-110](items/B-110-bugg-redigera-ingrediens-oppnas-utom-synhall.md) | Bugg: Redigera ingrediens öppnas utom synhåll | Bugg | – | 2026-12-11 | 1.2.0 |
+| [B-102](items/B-102-bugg-planera-matforslag-hoppar-till-toppen.md) | Bugg: Planera matförslag hoppar till toppen och går långsamt | Bugg | – | 2026-12-11 | 1.2.0 |
+| [B-101](items/B-101-mina-onskemal-med-status-fran-backloggen.md) | Mina önskemål med status från backloggen | Funktion | – | 2026-12-11 | 1.2.0 |
 | [B-095](items/B-095-bekrafta-innan-deltagare-tas-bort-fran-resa.md) | Bekräfta innan deltagare tas bort från resa | Patch | – | 2026-12-02 | 1.1.2 |
 | [B-094](items/B-094-byt-till-claude-code.md) | Byt till Claude Code | Utveckling | – | 2026-12-02 | 1.1.2 |
 | [B-093](items/B-093-ta-bort-svarsalternativ-i-omrostning.md) | Ta bort svarsalternativ i omröstning | Patch | – | 2026-11-27 | 1.1.2 |
