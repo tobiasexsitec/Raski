@@ -13,7 +13,7 @@ public static class ShoppingListAggregator
     /// units are never converted, they are kept as separate amounts on the same row.
     /// </summary>
     public static IReadOnlyList<ShoppingListItem> Aggregate(
-        IEnumerable<Meal> meals,
+        IEnumerable<ShoppingListMeal> meals,
         IReadOnlyDictionary<string, Ingredient> ingredients,
         IReadOnlyDictionary<string, bool> checkedState,
         Func<string, string>? canonicalUnit = null)
@@ -21,7 +21,7 @@ public static class ShoppingListAggregator
         var items = new Dictionary<string, ShoppingListItem>(StringComparer.Ordinal);
         var amounts = new Dictionary<string, Dictionary<string, decimal>>(StringComparer.Ordinal);
 
-        foreach (var meal in meals)
+        foreach (var (meal, category) in meals)
         {
             foreach (var ingredient in meal.Ingredients)
             {
@@ -59,8 +59,7 @@ public static class ShoppingListAggregator
                 }
 
                 item.Sources.Add(new ShoppingListSource(
-                    string.IsNullOrEmpty(meal.Id) ? "title:" + meal.Title : meal.Id,
-                    meal.Title,
+                    category,
                     meal.Responsibles,
                     unit,
                     Math.Max(ingredient.Amount, 0)));
@@ -138,6 +137,9 @@ public static class ShoppingListAggregator
         return index < 0 ? IngredientTags.All.Count : index;
     }
 }
+
+/// <summary>A meal, or a pseudo meal such as the breakfast or the drinks, and the category it is bought for.</summary>
+public sealed record ShoppingListMeal(Meal Meal, string Category);
 
 public sealed record ShoppingListGroup(string Tag, IReadOnlyList<ShoppingListItem> Items)
 {

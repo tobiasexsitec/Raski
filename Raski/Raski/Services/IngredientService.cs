@@ -58,6 +58,36 @@ public sealed class IngredientService(FirebaseInterop interop) : IIngredientServ
         return normalized;
     }
 
+    public async Task DeleteTagAsync(string tag, CancellationToken ct = default)
+    {
+        await EnsureLoadedAsync(ct);
+
+        var normalized = IngredientFilter.Normalize(tag);
+
+        if (IngredientTags.All.Contains(normalized))
+        {
+            throw new ArgumentException("De inbyggda taggarna kan inte tas bort.", nameof(tag));
+        }
+
+        // Ingredients first, so a failure leaves the tag in the register where the removal can be retried.
+        foreach (var ingredient in _ingredients!.Where(i => i.Tags.Any(t => IngredientFilter.Normalize(t) == normalized)).ToList())
+        {
+            await interop.UpdateDocumentAsync($"ingredients/{ingredient.Id}", new
+            {
+                tags = ingredient.Tags.Where(t => IngredientFilter.Normalize(t) != normalized).ToArray()
+            }, ct);
+        }
+
+        var documents = await interop.QueryAsync<TagDocument>("tags", new FirestoreQuery(), ct);
+
+        foreach (var document in documents.Where(d => IngredientFilter.Normalize(d.NameLower ?? d.Name ?? d.Id) == normalized))
+        {
+            await interop.DeleteDocumentAsync($"tags/{document.Id}", ct);
+        }
+
+        Invalidate();
+    }
+
     public async Task<IReadOnlyList<Ingredient>> SearchAsync(string prefix, int limit = 8, CancellationToken ct = default)
     {
         await EnsureLoadedAsync(ct);

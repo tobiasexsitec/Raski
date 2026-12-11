@@ -147,6 +147,59 @@ else
         </div>
     }
 
+    @if (AuthService.IsGlobalAdmin && CustomTags.Count > 0)
+    {
+        <details class="card custom-tags">
+            <summary>Egna taggar (@CustomTags.Count)</summary>
+            <p class="muted">
+                Taggarna delar upp inköpslistan i avdelningar. En tagg som tas bort
+                försvinner från alla ingredienser som har den.
+            </p>
+            <ul class="custom-tag-list">
+                @foreach (var tag in CustomTags)
+                {
+                    <li class="custom-tag-row">
+                        <span class="tag tag-accent">@IngredientTags.Display(tag)</span>
+                        <span class="muted">@UsageText(tag)</span>
+                        <button type="button"
+                                class="btn btn-danger btn-sm"
+                                aria-label="@($"Ta bort taggen {IngredientTags.Display(tag)}")"
+                                @onclick="() => StartDeleteTag(tag)">
+                            Ta bort
+                        </button>
+                    </li>
+                }
+            </ul>
+        </details>
+    }
+
+    @if (deletingTag is not null)
+    {
+        <div class="backdrop" @onclick="CancelDeleteTag">
+            <div class="dialog card"
+                 role="alertdialog"
+                 aria-modal="true"
+                 aria-labelledby="delete-tag-title"
+                 @onclick:stopPropagation="true"
+                 @onkeydown="OnDeleteTagDialogKeyDown">
+                <h2 id="delete-tag-title">Ta bort taggen "@IngredientTags.Display(deletingTag)"?</h2>
+                <p class="muted">
+                    Taggen tas bort från registret och från @UsageText(deletingTag). Detta går inte att ångra.
+                </p>
+
+                <div class="row-inline">
+                    <button type="button"
+                            class="btn btn-danger"
+                            disabled="@isSaving"
+                            @onclick="ConfirmDeleteTagAsync">
+                        Ta bort
+                    </button>
+                    <button type="button" class="btn btn-secondary" @ref="cancelDeleteTagButton" @onclick="CancelDeleteTag">Avbryt</button>
+                </div>
+            </div>
+        </div>
+    }
+
     @if (Visible.Count == 0)
     {
         <p class="muted">Inga ingredienser matchar.</p>
@@ -200,6 +253,9 @@ else
     private Ingredient? deleting;
     private ElementReference cancelDeleteButton;
     private bool focusDeleteDialog;
+    private string? deletingTag;
+    private ElementReference cancelDeleteTagButton;
+    private bool focusDeleteTagDialog;
     private Ingredient? mergeTarget;
     private string mergeTargetText = "";
     private string searchText = "";
@@ -415,6 +471,71 @@ else
         {
             focusDeleteDialog = false;
             await cancelDeleteButton.FocusAsync();
+        }
+
+        if (focusDeleteTagDialog && deletingTag is not null)
+        {
+            focusDeleteTagDialog = false;
+            await cancelDeleteTagButton.FocusAsync();
+        }
+    }
+
+    private List<string> CustomTags =>
+        [.. availableTags
+            .Where(t => !IngredientTags.All.Contains(t))
+            .OrderBy(t => t, StringComparer.CurrentCultureIgnoreCase)];
+
+    private string UsageText(string tag)
+    {
+        var count = all.Count(i => !i.IsMerged && i.Tags.Contains(tag, StringComparer.OrdinalIgnoreCase));
+        return count == 1 ? "1 ingrediens" : $"{count} ingredienser";
+    }
+
+    private void StartDeleteTag(string tag)
+    {
+        deletingTag = tag;
+        focusDeleteTagDialog = true;
+    }
+
+    private void CancelDeleteTag()
+    {
+        if (!isSaving)
+        {
+            deletingTag = null;
+        }
+    }
+
+    private void OnDeleteTagDialogKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            CancelDeleteTag();
+        }
+    }
+
+    private async Task ConfirmDeleteTagAsync()
+    {
+        if (deletingTag is null)
+        {
+            return;
+        }
+
+        isSaving = true;
+
+        try
+        {
+            await IngredientService.DeleteTagAsync(deletingTag);
+            editing?.Tags.RemoveAll(t => string.Equals(t, deletingTag, StringComparison.OrdinalIgnoreCase));
+            deletingTag = null;
+            await ReloadAsync();
+        }
+        catch (Exception)
+        {
+            errorMessage = "Kunde inte ta bort taggen.";
+        }
+        finally
+        {
+            isSaving = false;
         }
     }
 

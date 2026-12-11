@@ -5,7 +5,8 @@ public enum MealType
     Lunch,
     Starter,
     Dinner,
-    Dessert
+    Dessert,
+    Other
 }
 
 public static class MealTypeExtensions
@@ -15,6 +16,7 @@ public static class MealTypeExtensions
         MealType.Lunch => "lunch",
         MealType.Starter => "starter",
         MealType.Dessert => "dessert",
+        MealType.Other => "other",
         _ => "dinner"
     };
 
@@ -23,6 +25,7 @@ public static class MealTypeExtensions
         "lunch" => MealType.Lunch,
         "starter" => MealType.Starter,
         "dessert" => MealType.Dessert,
+        "other" => MealType.Other,
         _ => MealType.Dinner
     };
 
@@ -31,6 +34,7 @@ public static class MealTypeExtensions
         MealType.Lunch => "Lunch",
         MealType.Starter => "Förrätt",
         MealType.Dessert => "Efterrätt",
+        MealType.Other => "Annan",
         _ => "Middag"
     };
 }
