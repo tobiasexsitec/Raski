@@ -28,12 +28,12 @@
 | [B-107](items/B-107-flikarna-pa-resan-alltid-synliga.md) | Flikarna på resan alltid synliga | Patch | Idé | – | 2026-12-11 |
 | [B-109](items/B-109-du-lagar-x-maltider-visar-mina-maltider.md) | "Du lagar X måltider" visar mina måltider | Patch | Idé | – | 2026-12-11 |
 | [B-114](items/B-114-dra-och-slapp-ingredienser-i-frukosten.md) | Dra och släpp ingredienser i frukosten | Patch | Idé | – | 2026-12-11 |
-| [B-120](items/B-120-visa-ansvarig-nar-dagen-ar-hopfalld.md) | Visa ansvarig när dagen är hopfälld | Patch | Pågår | – | 2026-12-11 |
 
 ## Klara
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
+| [B-120](items/B-120-visa-ansvarig-nar-dagen-ar-hopfalld.md) | Visa ansvarig när dagen är hopfälld | Patch | – | 2026-12-11 | |
 | [B-119](items/B-119-visa-mer-for-frukostlistan.md) | Visa mer för frukostlistan | Patch | – | 2026-12-11 | |
 | [B-118](items/B-118-bugg-fler-saker-tas-bort-utan-bekraftelse.md) | Bugg: Fler saker tas bort utan bekräftelse | Bugg | – | 2026-12-11 | |
 | [B-117](items/B-117-bugg-maltid-tas-bort-utan-bekraftelse.md) | Bugg: Måltid tas bort utan bekräftelse | Bugg | Hög | 2026-12-11 | 1.2.1 |

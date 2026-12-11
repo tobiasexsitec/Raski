@@ -1,9 +1,10 @@
 # B-120: Visa ansvarig när dagen är hopfälld
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Patch
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 När en dag är hopfälld på fliken Måltider visar sammanfattningen bara måltidstyp och titel,
