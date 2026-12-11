@@ -1,0 +1,31 @@
+#!/bin/sh
+# Stops a push whose backlog is broken or reuses an id that develop already has (B-116).
+# Activate once per clone: git config core.hooksPath .githooks
+root="$(git rev-parse --show-toplevel)"
+script="$root/tools/backlog-check/check.mjs"
+
+[ -f "$script" ] || exit 0
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "backlog-check: node saknas, backloggen kontrollerades inte." >&2
+  exit 0
+fi
+
+# Compare with what develop looks like now, not when this clone last fetched.
+git fetch --quiet origin develop 2>/dev/null ||
+  echo "backlog-check: kunde inte hämta origin/develop, jämför med den lokala kopian." >&2
+
+zero=0000000000000000000000000000000000000000
+status=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # A deleted branch has nothing to check.
+  [ "$local_sha" = "$zero" ] && continue
+  node "$script" --ref "$local_sha" --against origin/develop || status=1
+done
+
+if [ "$status" -ne 0 ]; then
+  echo "backlog-check: pushen stoppades. Rätta backloggen och pusha igen." >&2
+fi
+
+exit "$status"

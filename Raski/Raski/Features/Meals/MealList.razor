@@ -101,7 +101,7 @@
                                     </button>
                                     <button type="button"
                                             class="btn btn-danger btn-sm"
-                                            @onclick="() => DeleteAsync(meal)"
+                                            @onclick="() => deleting = meal"
                                             @onclick:stopPropagation="true">
                                         Ta bort
                                     </button>
@@ -148,6 +148,24 @@
                 OnClose="CloseDetail" />
 }
 
+@if (deleting is not null)
+{
+    <div class="backdrop" @onclick="CancelDelete">
+        <div class="dialog card stack"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="delete-meal-heading"
+             @onclick:stopPropagation="true">
+            <h3 id="delete-meal-heading">Ta bort @deleting.Title?</h3>
+            <p class="muted">Måltiden tas bort med ingredienser och drycker. Det går inte att ångra.</p>
+            <div class="row-inline">
+                <button type="button" class="btn btn-danger" disabled="@isDeleting" @onclick="ConfirmDeleteAsync">Ta bort</button>
+                <button type="button" class="btn btn-secondary" disabled="@isDeleting" @onclick="CancelDelete">Avbryt</button>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter, EditorRequired] public Trip Trip { get; set; } = default!;
 
@@ -162,6 +180,8 @@
     private DateOnly? editingDate;
     private Meal? editingMeal;
     private Meal? detailMeal;
+    private Meal? deleting;
+    private bool isDeleting;
     private string? errorMessage;
     private Confetti? confetti;
 
@@ -289,15 +309,35 @@
         }
     }
 
-    private async Task DeleteAsync(Meal meal)
+    private void CancelDelete()
     {
+        if (!isDeleting)
+        {
+            deleting = null;
+        }
+    }
+
+    private async Task ConfirmDeleteAsync()
+    {
+        if (deleting is not { } meal)
+        {
+            return;
+        }
+
+        isDeleting = true;
         try
         {
             await MealService.DeleteAsync(Trip.Id, meal.Id);
+            errorMessage = null;
         }
         catch (Exception)
         {
             errorMessage = "Kunde inte ta bort måltiden.";
+        }
+        finally
+        {
+            isDeleting = false;
+            deleting = null;
         }
     }
 

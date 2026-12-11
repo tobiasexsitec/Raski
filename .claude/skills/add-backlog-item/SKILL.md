@@ -17,8 +17,12 @@ Backloggen består av indexfilen `Raski/DevOps/backlog.md` (tabellerna **Öppna*
    - Läs `Raski/DevOps/mall.md`.
 
 2. **Ta fram ID**
-   - Nästa ID = högsta ID i **båda** tabellerna + 1, formaterat `B-XXX` (tre siffror).
-   - Kontrollera också med filsökning i `Raski/DevOps/items/` att ID:t inte redan finns.
+   - Kör `node tools/backlog-check/check.mjs --next-id` från repots rot. Det ger nästa lediga
+	 ID utifrån `origin/develop`, alla brancher och alla lokala worktrees (även filer som inte
+	 är committade), så att två sessioner inte tar samma ID. Räkna inte fram ID:t själv från
+	 tabellerna; de visar bara den egna mappen.
+   - Committa och pusha objektet så snart det går, så att andra sessioner ser ID:t.
+	 `.githooks/pre-push` och arbetsflödet `backlog-check.yml` stoppar ett ID som ändå krockar.
 
 3. **Hämta dagens datum**
    - Kör `Get-Date -Format yyyy-MM-dd` (PowerShell) eller `date +%F` (bash) i terminalen.
@@ -35,9 +39,12 @@ Backloggen består av indexfilen `Raski/DevOps/backlog.md` (tabellerna **Öppna*
 	 datum. Ta bort raden **Klar:**.
    - **Önskemål från appen:** innehåller underlaget ett eller flera önskemål kopierade från
 	 `/admin/onskemal` (de börjar med `Önskemål <id>`), skriv deras id i raden
-	 `- **Önskemål:** <id>, <id>`. Annars tar du bort raden. Motsvarar önskemålet ett objekt
-	 som redan finns (även ett klart) skapas inget nytt objekt; lägg i stället till id:t i
-	 det objektets **Önskemål**-rad. Ska önskemålet avböjas, lägg en rad i
+	 `- **Önskemål:** <id>, <id>`. Annars tar du bort raden. Skriv avsändarnas namn från
+	 raden `Från:` i raden `- **Önskat av:** <namn>, <namn>`, i samma ordning som id:na. Bara
+	 namn, aldrig e-post (repot är publikt). Saknas `Från:` för alla önskemål tar du bort raden.
+	 Motsvarar önskemålet ett objekt som redan finns (även ett klart) skapas inget nytt
+	 objekt; lägg i stället till id:t i det objektets **Önskemål**-rad och namnet i dess
+	 **Önskat av**-rad (lägg till raden om den saknas). Ska önskemålet avböjas, lägg en rad i
 	 `Raski/DevOps/onskemal-avbojda.md` och fråga användaren om motiveringen ska visas
 	 (`ja`/`nej`).
    - Fyll i Beskrivning, User story, Acceptanskriterier, Öppna frågor, Tekniska

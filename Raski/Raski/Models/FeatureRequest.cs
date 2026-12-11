@@ -9,4 +9,7 @@ public sealed class FeatureRequest
     public string CreatedByName { get; set; } = "";
     public string CreatedByEmail { get; set; } = "";
     public DateTimeOffset? CreatedAt { get; set; }
+
+    /// <summary>The global admin who registered the request on the user's behalf; empty when the user sent it.</summary>
+    public string RegisteredByUid { get; set; } = "";
 }
