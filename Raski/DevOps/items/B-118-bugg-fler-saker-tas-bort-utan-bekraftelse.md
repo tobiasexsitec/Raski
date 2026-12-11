@@ -1,9 +1,10 @@
 # B-118: Bugg: Fler saker tas bort utan bekräftelse
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Bugg
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 En genomgång efter B-117 visade tre ställen där något tas bort utan en bekräftelse i en
@@ -22,19 +23,19 @@ Som deltagare på en resa vill jag få bekräfta innan något tas bort så att j
 radera saker eller andras röster av misstag.
 
 ## Acceptanskriterier
-- [ ] "Ta bort" på en sak i ta med-listan visar en modaldialog ("Ta bort <namn>?") med Ta bort
+- [x] "Ta bort" på en sak i ta med-listan visar en modaldialog ("Ta bort <namn>?") med Ta bort
       och Avbryt. Saken tas bort först när man bekräftar.
-- [ ] Att ta bort kopplingen till en partner i onboardingens hushållssteg bekräftas i en
+- [x] Att ta bort kopplingen till en partner i onboardingens hushållssteg bekräftas i en
       modaldialog med bakgrund, med samma text som i dag.
-- [ ] Att ta bort ett barn i onboardingens hushållssteg bekräftas i en modaldialog med
+- [x] Att ta bort ett barn i onboardingens hushållssteg bekräftas i en modaldialog med
       bakgrund, med samma text som i dag.
-- [ ] När man sparar en omröstning där ett eller flera borttagna alternativ har röster visas
+- [x] När man sparar en omröstning där ett eller flera borttagna alternativ har röster visas
       först en modaldialog som säger hur många röster som försvinner. Avbryt återgår till
       redigeringen utan att något sparas.
-- [ ] Tar man bara bort alternativ utan röster sparas omröstningen direkt, som i dag.
-- [ ] Dialogerna följer appens mönster: `role="dialog"`/`alertdialog`, `aria-modal="true"`,
+- [x] Tar man bara bort alternativ utan röster sparas omröstningen direkt, som i dag.
+- [x] Dialogerna följer appens mönster: `role="dialog"`/`alertdialog`, `aria-modal="true"`,
       `aria-labelledby`, Escape och klick på bakgrunden stänger, fokus på Avbryt.
-- [ ] Bekräftelserna för att ta bort en omröstning och en policy visas som modaler med bakgrund
+- [x] Bekräftelserna för att ta bort en omröstning och en policy visas som modaler med bakgrund
       (de saknade stilar och hamnade mitt på sidan).
 
 ## Öppna frågor
