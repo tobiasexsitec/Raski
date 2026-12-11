@@ -2,14 +2,6 @@
     margin-bottom: var(--space-4);
 }
 
-.editor {
-    margin-bottom: var(--space-4);
-}
-
-.editor h2 {
-    margin-top: 0;
-}
-
 .tags {
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -103,19 +95,22 @@
     gap: var(--space-2);
 }
 
+/* The backdrop scrolls instead of the dialog so autocomplete lists are never clipped,
+   and margin: auto keeps a tall dialog's top reachable where centering would cut it off. */
 .backdrop {
     position: fixed;
     inset: 0;
     z-index: 100;
     display: flex;
-    align-items: center;
-    justify-content: center;
     padding: var(--space-3);
     background: rgb(0 0 0 / 55%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .dialog {
     width: min(28rem, 100%);
+    margin: auto;
 }
 
 .dialog h2 {
