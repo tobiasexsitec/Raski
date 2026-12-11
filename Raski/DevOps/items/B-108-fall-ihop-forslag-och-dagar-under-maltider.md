@@ -23,20 +23,28 @@ Som deltagare vill jag kunna fälla ihop förslagen och dagarna under Måltider 
 - [ ] Varje dag kan fällas ihop och ut. Ihopfälld visar dagen en kort sammanfattning, t.ex.
       måltidernas typ och titel.
 - [ ] Det går att fälla ihop och ut alla dagar på en gång.
+- [ ] Användarens val (ihopfällt/utfällt) kommas ihåg per enhet och resa.
+- [ ] Passerade dagar är ihopfällda från början, om användaren inte själv har fällt ut dem.
+- [ ] Dagens och kommande dagar samt "Förslag på mat" är utfällda från början.
 - [ ] Det fungerar med tangentbord och skärmläsare.
 
 ## Öppna frågor
-- Ska ihopfällt läge kommas ihåg (per enhet), eller börja utfällt varje gång?
-- Ska passerade dagar vara ihopfällda från början?
-- Ska man kunna hoppa direkt till en dag (t.ex. datumknappar överst)?
+- Inga.
 
 ## Tekniska noteringar
 - `Features/Meals/MealList.razor`: `MealSuggestionsPanel` överst och sedan ett `.day`-block per
   `Trip.Days()`. Ingen ihopfällning finns i dag.
 - `<details>`/`<summary>` används redan i `TripPolicies.razor` och `MyFeatureRequests.razor`
   och ger tangentbordsstöd utan extra JS. "Visa mer" finns i `OtherItemsPanel.razor`.
+- Valet sparas i `localStorage` per resa (mönster finns i `theme-interop.js`/`ThemeService`),
+  via en tjänst och inte genom `IJSRuntime` direkt i komponenten. Spara bara uttryckliga val, så
+  att en dag som passerar fälls ihop automatiskt om användaren inte har valt något för den.
 - Relaterat: [B-076](B-076-visa-mer-for-fika-och-snacks-under-maltider.md),
   [B-109](B-109-du-lagar-x-maltider-visar-mina-maltider.md).
 
 ## Beslut
 - 2026-12-11: Skapat från önskemål i appen.
+- 2026-12-11: Ihopfällt/utfällt kommas ihåg per enhet. Passerade dagar är ihopfällda från
+  början. Ingen snabbnavigering till en viss dag (inga datumknappar).
+- 2026-12-11: Dagens och kommande dagar samt "Förslag på mat" är utfällda från början, så att
+  inget som ska lagas eller planeras göms. Bara uttryckliga val sparas.
