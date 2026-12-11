@@ -26,19 +26,22 @@ public sealed class ShoppingListService(
 
     public async Task<IReadOnlyList<ShoppingListItem>> BuildAsync(string tripId, CancellationToken ct = default)
     {
-        var meals = (await mealService.GetMealsAsync(tripId, ct)).ToList();
+        var meals = (await mealService.GetMealsAsync(tripId, ct))
+            .Select(m => new ShoppingListMeal(m, MealCategories.For(m.Type)))
+            .ToList();
         var trip = await tripService.GetAsync(tripId, ct);
         var breakfast = await breakfastService.GetAsync(tripId, ct);
 
         if (trip is not null && breakfast.Ingredients.Count > 0)
         {
-            meals.Add(breakfast.ToMeal(trip.MemberUids.Count, trip.Days().Count()));
+            meals.Add(new(breakfast.ToMeal(trip.MemberUids.Count, trip.Days().Count()), MealCategories.Breakfast));
         }
         var tripDrinks = await tripDrinkService.GetAsync(tripId, ct);
 
         // Drinks are listed on the shopping list like ingredients, so each
         // meal's drinks and the trip-wide drinks become pseudo meals.
         var drinkMeals = meals
+            .Select(m => m.Meal)
             .Where(m => m.Drinks.Count > 0)
             .Select(m => DrinksAsMeal(m.Title, m.Drinks, m))
             .ToList();
@@ -61,7 +64,11 @@ public sealed class ShoppingListService(
 
         var extras = await GetExtraEntriesAsync(tripId, ct);
 
-        var items = ShoppingListAggregator.Aggregate([.. meals, .. drinkMeals, .. ExtrasAsMeals(extras)], registry, checkedState, SingularUnit);
+        var items = ShoppingListAggregator.Aggregate(
+            [.. meals, .. drinkMeals.Select(m => new ShoppingListMeal(m, MealCategories.Drinks)), .. ExtrasAsMeals(extras)],
+            registry,
+            checkedState,
+            SingularUnit);
 
         // Rows that only come from extras stay in their own section so they can be removed there;
         // rows shared with a meal are summed into the meal's row.
@@ -102,10 +109,12 @@ public sealed class ShoppingListService(
             .Select(e => new ExtraEntry(e.Id, ExtraCategories.Normalize(e.Category), ToMealIngredient(e)))
     ];
 
-    private static IEnumerable<Meal> ExtrasAsMeals(IEnumerable<ExtraEntry> extras) =>
+    private static IEnumerable<ShoppingListMeal> ExtrasAsMeals(IEnumerable<ExtraEntry> extras) =>
         extras
             .GroupBy(e => e.Category)
-            .Select(g => new Meal { Title = ExtraCategories.Display(g.Key), Ingredients = [.. g.Select(e => e.Ingredient)] });
+            .Select(g => new ShoppingListMeal(
+                new Meal { Title = ExtraCategories.Display(g.Key), Ingredients = [.. g.Select(e => e.Ingredient)] },
+                MealCategories.ForExtra(g.Key)));
 
     private static void AttachExtras(
         IEnumerable<ShoppingListItem> items,

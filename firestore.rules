@@ -312,9 +312,10 @@ service cloud.firestore {
 	}
 
 	// Feature requests can be submitted by any signed-in user in their own
-	// name but are only readable by global admins.
+	// name. Users can read their own; global admins can read all.
 	match /featureRequests/{requestId} {
-	  allow read: if isGlobalAdmin();
+	  allow read: if isGlobalAdmin()
+				  || (isSignedIn() && resource.data.createdByUid == request.auth.uid);
 	  allow create: if isSignedIn()
 					&& request.resource.data.createdByUid == request.auth.uid
 					&& request.resource.data.title is string
@@ -326,9 +327,10 @@ service cloud.firestore {
 	  allow delete: if isGlobalAdmin();
 	}
 
+	// Anyone may add a tag, but only global admins may remove one (B-100).
 	match /tags/{tagId} {
 	  allow read, create, update: if isSignedIn();
-	  allow delete: if false;
+	  allow delete: if isGlobalAdmin();
 	}
 
 	// Invitations are keyed by the lowercased email address. A trip owner can

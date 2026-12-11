@@ -14,7 +14,7 @@
     <button type="button" class="btn btn-primary" @onclick="StartCreate">+ Ny ingrediens</button>
 </div>
 
-@if (errorMessage is not null)
+@if (errorMessage is not null && !IsFormOpen)
 {
     <div class="error-banner">@errorMessage</div>
 }
@@ -34,90 +34,116 @@ else
 {
     @if (editing is not null)
     {
-        <section class="card editor">
-            <h2>@(string.IsNullOrEmpty(editing.Id) ? "Ny ingrediens" : "Redigera ingrediens")</h2>
+        <div class="backdrop" @onclick="CancelEdit">
+            <div class="dialog card"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="edit-title"
+                 @onclick:stopPropagation="true"
+                 @onkeydown="OnEditDialogKeyDown">
+                <h2 id="edit-title">@(string.IsNullOrEmpty(editing.Id) ? "Ny ingrediens" : "Redigera ingrediens")</h2>
 
-            <label class="field">
-                <span>Namn</span>
-                <input type="text" @bind="editing.Name" @bind:event="oninput" />
-            </label>
-
-            <div class="field">
-                <span>Standardenhet</span>
-                <AutoComplete TItem="string"
-                              Value="@(editing.DefaultUnit ?? "")"
-                              ValueChanged="v => editing.DefaultUnit = v"
-                              SearchFunc="SearchUnitsAsync"
-                              DisplaySelector="u => u"
-                              AriaLabel="Standardenhet"
-                              Placeholder="t.ex. g, dl, st" />
-            </div>
-
-            <fieldset class="tags">
-                <legend>Taggar</legend>
-                @foreach (var tag in availableTags)
+                @if (errorMessage is not null)
                 {
-                    <label class="tag-option">
-                        <input type="checkbox"
-                               checked="@editing.Tags.Contains(tag)"
-                               @onchange="e => ToggleTag(tag, e)" />
-                        <span>@IngredientTags.Display(tag)</span>
-                    </label>
+                    <div class="error-banner">@errorMessage</div>
                 }
 
-                <div class="row-inline">
-                    <input type="text"
-                           @bind="newTag"
-                           @bind:event="oninput"
-                           aria-label="Ny tagg"
-                           placeholder="Ny tagg" />
-                    <button type="button"
-                            class="btn btn-secondary btn-sm"
-                            disabled="@(string.IsNullOrWhiteSpace(newTag) || isSaving)"
-                            @onclick="AddTagAsync">
-                        Lägg till tagg
-                    </button>
-                </div>
-            </fieldset>
+                <label class="field">
+                    <span>Namn</span>
+                    <input type="text" @ref="nameInput" @bind="editing.Name" @bind:event="oninput" />
+                </label>
 
-            <div class="row-inline">
-                <button type="button" class="btn btn-primary" disabled="@isSaving" @onclick="SaveAsync">Spara</button>
-                <button type="button" class="btn btn-secondary" @onclick="CancelEdit">Avbryt</button>
+                <div class="field">
+                    <span>Standardenhet</span>
+                    <AutoComplete TItem="string"
+                                  Value="@(editing.DefaultUnit ?? "")"
+                                  ValueChanged="v => editing.DefaultUnit = v"
+                                  SearchFunc="SearchUnitsAsync"
+                                  DisplaySelector="u => u"
+                                  AriaLabel="Standardenhet"
+                                  Placeholder="t.ex. g, dl, st" />
+                </div>
+
+                <fieldset class="tags">
+                    <legend>Taggar</legend>
+                    @foreach (var tag in availableTags)
+                    {
+                        <label class="tag-option">
+                            <input type="checkbox"
+                                   checked="@editing.Tags.Contains(tag)"
+                                   @onchange="e => ToggleTag(tag, e)" />
+                            <span>@IngredientTags.Display(tag)</span>
+                        </label>
+                    }
+
+                    <div class="row-inline">
+                        <input type="text"
+                               @bind="newTag"
+                               @bind:event="oninput"
+                               aria-label="Ny tagg"
+                               placeholder="Ny tagg" />
+                        <button type="button"
+                                class="btn btn-secondary btn-sm"
+                                disabled="@(string.IsNullOrWhiteSpace(newTag) || isSaving)"
+                                @onclick="AddTagAsync">
+                            Lägg till tagg
+                        </button>
+                    </div>
+                </fieldset>
+
+                <div class="row-inline">
+                    <button type="button" class="btn btn-primary" disabled="@isSaving" @onclick="SaveAsync">Spara</button>
+                    <button type="button" class="btn btn-secondary" @onclick="CancelEdit">Avbryt</button>
+                </div>
             </div>
-        </section>
+        </div>
     }
 
     @if (merging is not null)
     {
-        <section class="card editor">
-            <h2>Slå ihop "@merging.Name"</h2>
-            <p class="muted">
-                Ingrediensen pekas om till målingrediensen. Befintliga måltider följer med
-                och inköpslistan summerar dem som en rad.
-            </p>
+        <div class="backdrop" @onclick="CancelMerge">
+            <div class="dialog card"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="merge-title"
+                 @onclick:stopPropagation="true"
+                 @onkeydown="OnMergeDialogKeyDown">
+                <h2 id="merge-title">Slå ihop "@merging.Name"</h2>
 
-            <div class="field">
-                <span>Slå ihop med</span>
-                <AutoComplete TItem="Ingredient"
-                              Value="@mergeTargetText"
-                              ValueChanged="v => { mergeTargetText = v; mergeTarget = null; }"
-                              SearchFunc="SearchMergeTargetsAsync"
-                              DisplaySelector="i => i.Name"
-                              OnItemSelected="i => mergeTarget = i"
-                              AriaLabel="Målingrediens"
-                              Placeholder="Sök ingrediens" />
-            </div>
+                @if (errorMessage is not null)
+                {
+                    <div class="error-banner">@errorMessage</div>
+                }
 
-            <div class="row-inline">
-                <button type="button"
-                        class="btn btn-primary"
-                        disabled="@(mergeTarget is null || isSaving)"
-                        @onclick="ConfirmMergeAsync">
-                    Slå ihop
-                </button>
-                <button type="button" class="btn btn-secondary" @onclick="() => merging = null">Avbryt</button>
+                <p class="muted">
+                    Ingrediensen pekas om till målingrediensen. Befintliga måltider följer med
+                    och inköpslistan summerar dem som en rad.
+                </p>
+
+                <div class="field">
+                    <span>Slå ihop med</span>
+                    <AutoComplete TItem="Ingredient"
+                                  @ref="mergeTargetInput"
+                                  Value="@mergeTargetText"
+                                  ValueChanged="v => { mergeTargetText = v; mergeTarget = null; }"
+                                  SearchFunc="SearchMergeTargetsAsync"
+                                  DisplaySelector="i => i.Name"
+                                  OnItemSelected="i => mergeTarget = i"
+                                  AriaLabel="Målingrediens"
+                                  Placeholder="Sök ingrediens" />
+                </div>
+
+                <div class="row-inline">
+                    <button type="button"
+                            class="btn btn-primary"
+                            disabled="@(mergeTarget is null || isSaving)"
+                            @onclick="ConfirmMergeAsync">
+                        Slå ihop
+                    </button>
+                    <button type="button" class="btn btn-secondary" @onclick="CancelMerge">Avbryt</button>
+                </div>
             </div>
-        </section>
+        </div>
     }
 
     @if (deleting is not null)
@@ -142,6 +168,59 @@ else
                         Ta bort
                     </button>
                     <button type="button" class="btn btn-secondary" @ref="cancelDeleteButton" @onclick="CancelDelete">Avbryt</button>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (AuthService.IsGlobalAdmin && CustomTags.Count > 0)
+    {
+        <details class="card custom-tags">
+            <summary>Egna taggar (@CustomTags.Count)</summary>
+            <p class="muted">
+                Taggarna delar upp inköpslistan i avdelningar. En tagg som tas bort
+                försvinner från alla ingredienser som har den.
+            </p>
+            <ul class="custom-tag-list">
+                @foreach (var tag in CustomTags)
+                {
+                    <li class="custom-tag-row">
+                        <span class="tag tag-accent">@IngredientTags.Display(tag)</span>
+                        <span class="muted">@UsageText(tag)</span>
+                        <button type="button"
+                                class="btn btn-danger btn-sm"
+                                aria-label="@($"Ta bort taggen {IngredientTags.Display(tag)}")"
+                                @onclick="() => StartDeleteTag(tag)">
+                            Ta bort
+                        </button>
+                    </li>
+                }
+            </ul>
+        </details>
+    }
+
+    @if (deletingTag is not null)
+    {
+        <div class="backdrop" @onclick="CancelDeleteTag">
+            <div class="dialog card"
+                 role="alertdialog"
+                 aria-modal="true"
+                 aria-labelledby="delete-tag-title"
+                 @onclick:stopPropagation="true"
+                 @onkeydown="OnDeleteTagDialogKeyDown">
+                <h2 id="delete-tag-title">Ta bort taggen "@IngredientTags.Display(deletingTag)"?</h2>
+                <p class="muted">
+                    Taggen tas bort från registret och från @UsageText(deletingTag). Detta går inte att ångra.
+                </p>
+
+                <div class="row-inline">
+                    <button type="button"
+                            class="btn btn-danger"
+                            disabled="@isSaving"
+                            @onclick="ConfirmDeleteTagAsync">
+                        Ta bort
+                    </button>
+                    <button type="button" class="btn btn-secondary" @ref="cancelDeleteTagButton" @onclick="CancelDeleteTag">Avbryt</button>
                 </div>
             </div>
         </div>
@@ -196,10 +275,17 @@ else
     private IReadOnlyList<string> availableTags = IngredientTags.All;
     private string newTag = "";
     private Ingredient? editing;
+    private ElementReference nameInput;
+    private bool focusEditDialog;
     private Ingredient? merging;
+    private AutoComplete<Ingredient>? mergeTargetInput;
+    private bool focusMergeDialog;
     private Ingredient? deleting;
     private ElementReference cancelDeleteButton;
     private bool focusDeleteDialog;
+    private string? deletingTag;
+    private ElementReference cancelDeleteTagButton;
+    private bool focusDeleteTagDialog;
     private Ingredient? mergeTarget;
     private string mergeTargetText = "";
     private string searchText = "";
@@ -208,6 +294,8 @@ else
     private string? errorMessage;
 
     /// <summary>Merged duplicates are hidden; they only exist to resolve old references.</summary>
+    private bool IsFormOpen => editing is not null || merging is not null;
+
     private List<Ingredient> Visible =>
         [.. all
             .Where(i => !i.IsMerged)
@@ -247,13 +335,17 @@ else
     {
         merging = null;
         deleting = null;
+        errorMessage = null;
         editing = new Ingredient();
+        focusEditDialog = true;
     }
 
     private void StartEdit(Ingredient ingredient)
     {
         merging = null;
         deleting = null;
+        errorMessage = null;
+        focusEditDialog = true;
 
         // Edit a copy so cancelling leaves the cached instance untouched.
         editing = new Ingredient
@@ -266,7 +358,22 @@ else
         };
     }
 
-    private void CancelEdit() => editing = null;
+    private void CancelEdit()
+    {
+        if (!isSaving)
+        {
+            editing = null;
+            errorMessage = null;
+        }
+    }
+
+    private void OnEditDialogKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            CancelEdit();
+        }
+    }
 
     private void ToggleTag(string tag, ChangeEventArgs e)
     {
@@ -354,9 +461,28 @@ else
     {
         editing = null;
         deleting = null;
+        errorMessage = null;
         mergeTarget = null;
         mergeTargetText = "";
         merging = ingredient;
+        focusMergeDialog = true;
+    }
+
+    private void CancelMerge()
+    {
+        if (!isSaving)
+        {
+            merging = null;
+            errorMessage = null;
+        }
+    }
+
+    private void OnMergeDialogKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            CancelMerge();
+        }
     }
 
     private async Task ConfirmMergeAsync()
@@ -410,11 +536,88 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (focusEditDialog && editing is not null)
+        {
+            focusEditDialog = false;
+            await nameInput.FocusAsync();
+        }
+
+        if (focusMergeDialog && mergeTargetInput is not null)
+        {
+            focusMergeDialog = false;
+            await mergeTargetInput.FocusAsync();
+        }
+
         // Focus the safe choice so keyboard users land inside the dialog.
         if (focusDeleteDialog && deleting is not null)
         {
             focusDeleteDialog = false;
             await cancelDeleteButton.FocusAsync();
+        }
+
+        if (focusDeleteTagDialog && deletingTag is not null)
+        {
+            focusDeleteTagDialog = false;
+            await cancelDeleteTagButton.FocusAsync();
+        }
+    }
+
+    private List<string> CustomTags =>
+        [.. availableTags
+            .Where(t => !IngredientTags.All.Contains(t))
+            .OrderBy(t => t, StringComparer.CurrentCultureIgnoreCase)];
+
+    private string UsageText(string tag)
+    {
+        var count = all.Count(i => !i.IsMerged && i.Tags.Contains(tag, StringComparer.OrdinalIgnoreCase));
+        return count == 1 ? "1 ingrediens" : $"{count} ingredienser";
+    }
+
+    private void StartDeleteTag(string tag)
+    {
+        deletingTag = tag;
+        focusDeleteTagDialog = true;
+    }
+
+    private void CancelDeleteTag()
+    {
+        if (!isSaving)
+        {
+            deletingTag = null;
+        }
+    }
+
+    private void OnDeleteTagDialogKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            CancelDeleteTag();
+        }
+    }
+
+    private async Task ConfirmDeleteTagAsync()
+    {
+        if (deletingTag is null)
+        {
+            return;
+        }
+
+        isSaving = true;
+
+        try
+        {
+            await IngredientService.DeleteTagAsync(deletingTag);
+            editing?.Tags.RemoveAll(t => string.Equals(t, deletingTag, StringComparison.OrdinalIgnoreCase));
+            deletingTag = null;
+            await ReloadAsync();
+        }
+        catch (Exception)
+        {
+            errorMessage = "Kunde inte ta bort taggen.";
+        }
+        finally
+        {
+            isSaving = false;
         }
     }
 

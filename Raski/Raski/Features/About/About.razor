@@ -31,8 +31,8 @@
         }
         else
         {
-            <ul class="release-list">
-                @foreach (var release in releases)
+            <ul class="release-list" id="release-list">
+                @foreach (var release in VisibleReleases)
                 {
                     <li class="release">
                         <h3 class="release-version">
@@ -51,6 +51,17 @@
                     </li>
                 }
             </ul>
+
+            @if (releases.Count > CollapsedCount)
+            {
+                <button type="button"
+                        class="btn btn-primary btn-sm show-more"
+                        aria-expanded="@(releasesExpanded ? "true" : "false")"
+                        aria-controls="release-list"
+                        @onclick="() => releasesExpanded = !releasesExpanded">
+                    @(releasesExpanded ? "Visa mindre" : $"Visa mer ({releases.Count - CollapsedCount})")
+                </button>
+            }
         }
     </section>
 
@@ -89,6 +100,8 @@
                     <a class="btn btn-secondary" href="admin/onskemal">Visa alla önskemål</a>
                 }
             </div>
+
+            <MyFeatureRequests @ref="myRequests" />
         }
     </section>
 </div>
@@ -99,14 +112,21 @@
 
     private static readonly string AppVersion = AppInfo.Version;
 
+    private const int CollapsedCount = 3;
+
     private IReadOnlyList<ReleaseNote>? releases;
     private string? errorMessage;
+    private bool releasesExpanded;
+
+    private IEnumerable<ReleaseNote> VisibleReleases =>
+        releasesExpanded ? releases ?? [] : (releases ?? []).Take(CollapsedCount);
 
     private string requestTitle = "";
     private string requestDescription = "";
     private bool isSending;
     private bool requestSent;
     private string? requestErrorMessage;
+    private MyFeatureRequests? myRequests;
 
     private async Task SubmitRequestAsync()
     {
@@ -126,6 +146,11 @@
             requestTitle = "";
             requestDescription = "";
             requestSent = true;
+
+            if (myRequests is not null)
+            {
+                await myRequests.ReloadAsync();
+            }
         }
         catch (Exception ex)
         {

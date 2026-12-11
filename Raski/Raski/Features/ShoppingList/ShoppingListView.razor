@@ -83,10 +83,22 @@ else
             @if (showAdvanced)
             {
                 <div id="advanced-filters" class="advanced-filters">
+                    <span class="field-label" id="filter-category-label">Måltid</span>
+                    <div class="chip-filter" role="group" aria-labelledby="filter-category-label">
+                        @foreach (var category in AvailableCategories)
+                        {
+                            var selected = selectedCategories.Contains(category);
+                            <button type="button"
+                                    class="btn btn-sm @(selected ? "btn-primary" : "btn-secondary")"
+                                    aria-pressed="@(selected ? "true" : "false")"
+                                    @onclick="() => ToggleCategory(category)">@MealCategories.Display(category)</button>
+                        }
+                    </div>
+
                     @if (cars.Count > 0)
                     {
                         <span class="field-label" id="filter-car-label">Bil</span>
-                        <div class="car-filter" role="group" aria-labelledby="filter-car-label">
+                        <div class="chip-filter" role="group" aria-labelledby="filter-car-label">
                             @foreach (var (key, label) in CarFilters)
                             {
                                 <button type="button"
@@ -102,7 +114,7 @@ else
                         }
                     }
 
-                    <label class="field-label" for="filter-tag">Tagg</label>
+                    <label class="field-label" for="filter-tag">Avdelning</label>
                     <select id="filter-tag" class="field" @bind="selectedTag">
                         <option value="">Alla</option>
                         @foreach (var tag in AvailableTags)
@@ -117,15 +129,6 @@ else
                         @foreach (var (key, name) in AvailableResponsibles)
                         {
                             <option value="@key">@name</option>
-                        }
-                    </select>
-
-                    <label class="field-label" for="filter-meal">Maträtt</label>
-                    <select id="filter-meal" class="field" @bind="selectedMeal">
-                        <option value="">Alla</option>
-                        @foreach (var (key, title) in AvailableMeals)
-                        {
-                            <option value="@key">@title</option>
                         }
                     </select>
                 </div>
@@ -301,7 +304,7 @@ else
     private string searchText = "";
     private string selectedTag = "";
     private string selectedResponsible = "";
-    private string selectedMeal = "";
+    private readonly HashSet<string> selectedCategories = [];
     private bool showAdvanced;
 
     private const string AllCars = "";
@@ -494,15 +497,15 @@ else
     private int TotalCount => items.Count;
     private int CheckedCount => items.Count(i => i.Checked);
 
-    private bool IsAdvancedFiltering => selectedResponsible.Length > 0 || selectedMeal.Length > 0;
+    private bool IsAdvancedFiltering => selectedResponsible.Length > 0 || selectedCategories.Count > 0;
 
     private int AdvancedFilterCount =>
-        (carFilter != AllCars ? 1 : 0) + (selectedTag.Length > 0 ? 1 : 0);
+        (carFilter != AllCars ? 1 : 0)
+        + (selectedTag.Length > 0 ? 1 : 0)
+        + (selectedResponsible.Length > 0 ? 1 : 0)
+        + (selectedCategories.Count > 0 ? 1 : 0);
 
     private bool IsFiltering => !string.IsNullOrWhiteSpace(searchText) || selectedTag.Length > 0 || IsAdvancedFiltering || carFilter != AllCars;
-
-    private static readonly string[] ExtraTitles =
-        [ExtraCategories.Display(ExtraCategories.Snacks), ExtraCategories.Display(ExtraCategories.Other)];
 
     private IEnumerable<(string Key, string Name)> AvailableResponsibles
     {
@@ -521,17 +524,22 @@ else
         }
     }
 
-    private IEnumerable<(string Key, string Title)> AvailableMeals =>
-        items
-            .SelectMany(i => i.Sources)
-            .Where(s => !ExtraTitles.Contains(s.MealTitle) && !string.IsNullOrWhiteSpace(s.MealTitle))
-            .GroupBy(s => s.MealKey)
-            .Select(g => (Key: g.Key, Title: g.First().MealTitle))
-            .OrderBy(m => m.Title, StringComparer.CurrentCultureIgnoreCase);
+    // Selected categories stay visible so they can be turned off even if the list changes.
+    private IEnumerable<string> AvailableCategories =>
+        MealCategories.All.Where(c =>
+            selectedCategories.Contains(c) || items.Any(i => i.Sources.Any(s => s.Category == c)));
+
+    private void ToggleCategory(string category)
+    {
+        if (!selectedCategories.Remove(category))
+        {
+            selectedCategories.Add(category);
+        }
+    }
 
     private bool MatchesSource(ShoppingListSource source) =>
         (selectedResponsible.Length == 0 || source.HasResponsible(selectedResponsible))
-        && (selectedMeal.Length == 0 || source.MealKey == selectedMeal);
+        && (selectedCategories.Count == 0 || selectedCategories.Contains(source.Category));
 
     private IEnumerable<string> AvailableTags =>
         items.Select(i => i.PrimaryTag)
@@ -570,7 +578,7 @@ else
         searchText = "";
         selectedTag = "";
         selectedResponsible = "";
-        selectedMeal = "";
+        selectedCategories.Clear();
         carFilter = AllCars;
     }
 

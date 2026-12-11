@@ -1,13 +1,17 @@
 @page "/admin/onskemal"
 @inject IFeatureRequestService FeatureRequestService
 @inject IAuthService AuthService
+@inject IJSRuntime JS
 
 <PageTitle>Önskemål – Raski™</PageTitle>
 
 <div class="page-header">
     <div>
         <h1>Önskemål</h1>
-        <p class="muted">Funktioner som användare har önskat.</p>
+        <p class="muted">
+            Funktioner som användare har önskat. Kopiera ett önskemål och klistra in det när
+            backlog-objektet skapas, så kopplas statusen ihop automatiskt.
+        </p>
     </div>
 </div>
 
@@ -39,20 +43,31 @@ else
     else
     {
         <ul class="request-list">
-            @foreach (var request in requests)
+            @foreach (var (request, status) in requests)
             {
                 <li class="card stack">
-                    <h2 class="request-title">@request.Title</h2>
+                    <div class="request-header">
+                        <h2 class="request-title">@request.Title</h2>
+                        <button type="button" class="btn btn-secondary btn-sm"
+                                aria-label="Kopiera önskemålet @request.Title"
+                                @onclick="() => CopyAsync(request)">
+                            @(copiedId == request.Id ? "Kopierat" : "Kopiera")
+                        </button>
+                    </div>
                     @if (!string.IsNullOrWhiteSpace(request.Description))
                     {
                         <p class="request-description">@request.Description</p>
                     }
+                    <div>
+                        <FeatureRequestStatusTag Status="status" />
+                    </div>
                     <p class="muted">
                         @(string.IsNullOrWhiteSpace(request.CreatedByName) ? request.CreatedByEmail : request.CreatedByName)
                         @if (request.CreatedAt is { } at)
                         {
                             <text> · </text><time datetime="@at.ToString("O")">@at.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</time>
                         }
+                        <text> · </text><code class="request-id">@request.Id</code>
                     </p>
                 </li>
             }
@@ -61,9 +76,10 @@ else
 }
 
 @code {
-    private List<FeatureRequest> requests = [];
+    private List<(FeatureRequest Request, FeatureRequestStatus Status)> requests = [];
     private bool isLoading = true;
     private string? errorMessage;
+    private string? copiedId;
 
     protected override async Task OnInitializedAsync()
     {
@@ -75,7 +91,10 @@ else
 
         try
         {
-            requests = [.. await FeatureRequestService.GetAllAsync()];
+            foreach (var request in await FeatureRequestService.GetAllAsync())
+            {
+                requests.Add((request, await FeatureRequestService.GetStatusAsync(request.Id)));
+            }
         }
         catch (Exception ex)
         {
@@ -84,6 +103,27 @@ else
         finally
         {
             isLoading = false;
+        }
+    }
+
+    private async Task CopyAsync(FeatureRequest request)
+    {
+        var text = $"""
+            Önskemål {request.Id}
+            Titel: {request.Title}
+            Beskrivning: {request.Description}
+            Inskickat: {request.CreatedAt?.ToLocalTime().ToString("yyyy-MM-dd")}
+            """;
+
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", text);
+            copiedId = request.Id;
+            errorMessage = null;
+        }
+        catch (JSException ex)
+        {
+            errorMessage = $"Kunde inte kopiera. {ex.Message}";
         }
     }
 }

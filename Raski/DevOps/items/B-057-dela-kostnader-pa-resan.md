@@ -42,3 +42,17 @@ vem, så att vi enkelt kan göra upp ekonomin efter resan.
 - 2026-10-26: Typ bekräftad som Funktion.
 token-överlämning från Raski.
 - 2026-10-26: Kostnadsappen utvecklas fristående med egen backlog; detta objekt gäller bara Raskis integration och är blockerat tills appens API finns.
+
+## Kommentarer
+- 2026-12-06: Beslut i LifeHub (`c:\kod\privat\LifeHub\decisions.md`) påverkar de tekniska
+  noteringarna ovan, som inte är ändrade:
+  - **D-002:** Nya appar loggar in via Raskis befintliga Firebase-projekt, så det är samma användare
+    från dag 1. Det går emot "eget Firebase-projekt" ovan, och token-överlämningen med custom token
+    behövs troligen inte.
+  - **D-007:** Apparna ligger på egna subdomäner under krispinsson.se (t.ex.
+    `costsplit.krispinsson.se`). Man loggar in en gång per app och enhet, med samma konto.
+  - **D-008:** I v1 kopplas resan till en CostSplit-grupp via djuplänk. Att kostnaderna syns i Raski
+    kommer senare via en sammanfattning per grupp som CostSplit publicerar (CostSplit CS-009).
+  - Kostnadsappen har arbetsnamnet CostSplit; dess backlogg ligger tills vidare i
+    `LifeHub/apps/costsplit/DevOps/`.
+  - Den tekniska inriktningen ovan ses över när objektet tas upp (LifeHub L-003).

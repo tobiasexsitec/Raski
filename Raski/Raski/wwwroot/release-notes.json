@@ -1,4 +1,20 @@
 [
+  { "version": "1.2.0", "date": "2026-12-11",
+    "highlights": [
+      "Mina önskemål: på Om Raski™ ser du de önskemål du har skickat in och hur långt de har kommit, så att du inte skickar samma sak två gånger.",
+      "Bättre överblick under Måltider: fäll ihop Förslag på mat och dagarna, så att du snabbt kommer till det du letar efter.",
+      "Planera och redigera i dialoger: formulären öppnas där du är i listan i stället för högst upp på sidan.",
+      "Buggfixar och små förbättringar."
+    ],
+    "notes": [
+      "På Om Raski™ ser du dina inskickade önskemål med status. Ett önskemål som har släppts markeras grönt.",
+      "Förslag på mat och dagarna under Måltider går att fälla ihop.",
+      "Release notes på Om Raski™ är hopfällda med en Visa mer-knapp.",
+      "Inköpslistan filtreras på vilken måltid varan ligger på, till exempel frukost, i stället för på ingrediensens tagg.",
+      "Planera ett matförslag görs i en dialog som öppnas direkt, där du är i listan.",
+      "Redigera, slå ihop och lägg till ingredienser görs i dialoger, så att du behåller din plats i listan."
+    ]
+  },
   { "version": "1.1.2", "date": "2026-12-02",
     "notes": [
       "Den som skapat en omröstning kan ta bort ett svarsalternativ genom att tömma dess text när omröstningen redigeras.",

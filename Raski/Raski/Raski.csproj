@@ -7,7 +7,7 @@
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
     <WasmDebugLevel>0</WasmDebugLevel>
     <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
-    <Version>1.1.2</Version>
+    <Version>1.2.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
@@ -19,5 +19,20 @@
   <ItemGroup>
     <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
   </ItemGroup>
+
+  <!-- Feature request statuses are derived from the backlog at build time (B-101). -->
+  <PropertyGroup>
+    <FeatureRequestStatusFile>wwwroot/feature-request-status.json</FeatureRequestStatusFile>
+  </PropertyGroup>
+
+  <Target Name="GenerateFeatureRequestStatus" BeforeTargets="BeforeBuild">
+    <Exec Command="node &quot;$(MSBuildProjectDirectory)/../../tools/feature-request-status/generate.mjs&quot; &quot;$(MSBuildProjectDirectory)/../DevOps&quot; &quot;$(MSBuildProjectDirectory)/$(FeatureRequestStatusFile)&quot;"
+          StdOutEncoding="utf-8" StdErrEncoding="utf-8" />
+
+    <!-- On a clean checkout the file did not exist when items were evaluated. -->
+    <ItemGroup>
+      <Content Include="$(FeatureRequestStatusFile)" Exclude="@(Content)" />
+    </ItemGroup>
+  </Target>
 
 </Project>

@@ -5,6 +5,7 @@
 - **Prioritet:** –
 - **Skapad:** 2026-10-26
 - **Beroenden:** B-007, B-028
+- **Önskemål:** CM3hm7UzzFFhOkwslHpp
 
 ## Beskrivning
 Det ska finnas mallar med standardsaker som kan läggas till under "Vem tar med", t.ex.

@@ -24,3 +24,7 @@
     margin: 0;
     padding-left: var(--space-5);
 }
+
+.show-more {
+    align-self: flex-start;
+}

@@ -2,106 +2,135 @@
 @inject IMealService MealService
 @inject ITripService TripService
 @inject IIngredientService IngredientService
+@inject ICollapseStateService CollapseState
 
 <Confetti @ref="confetti" />
 
 <section class="meals">
+    @{
+        var allCollapsed = IsSuggestionsCollapsed && Trip.Days().All(IsDayCollapsed);
+    }
     <div class="page-header">
         <h2>Måltider</h2>
         @if (errorMessage is not null)
         {
             <span class="muted">@errorMessage</span>
         }
+        <button type="button" class="btn btn-secondary btn-sm" @onclick="() => SetAllCollapsedAsync(!allCollapsed)">
+            @(allCollapsed ? "Fäll ut alla" : "Fäll ihop alla")
+        </button>
     </div>
 
-    <MealSuggestionsPanel Trip="Trip" Members="members" />
+    <MealSuggestionsPanel Trip="Trip"
+                          Members="members"
+                          Collapsed="IsSuggestionsCollapsed"
+                          CollapsedChanged="collapsed => SetCollapsedAsync([SuggestionsKey], collapsed)" />
 
     @foreach (var day in Trip.Days())
     {
         var dayMeals = meals.Where(m => m.Date == day).OrderBy(m => m.Type).ToList();
+        var collapsed = IsDayCollapsed(day);
+        var bodyId = $"day-{DayKey(day)}";
 
         <div class="day">
             <div class="day-header">
-                <h3>@FormatDay(day)</h3>
-                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => StartCreate(day)">
+                <h3>
+                    <button type="button"
+                            class="collapse-toggle day-toggle"
+                            aria-expanded="@(collapsed ? "false" : "true")"
+                            aria-controls="@bodyId"
+                            @onclick="() => SetCollapsedAsync([DayKey(day)], !collapsed)">
+                        @FormatDay(day)
+                    </button>
+                </h3>
+                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => StartCreateAsync(day)">
                     + Måltid
                 </button>
             </div>
 
-            @if (editingDate == day && editingMeal is null)
-            {
-                <MealForm Trip="Trip"
-                          Members="members"
-                          InitialDate="day"
-                          OnSaved="OnMealCreatedAsync"
-                          OnCancel="StopEditing" />
-            }
-
-            @if (dayMeals.Count == 0 && editingDate != day)
-            {
-                <p class="muted no-meals">Inget planerat än.</p>
-            }
-
-            @foreach (var meal in dayMeals)
-            {
-                @if (editingMeal?.Id == meal.Id)
+            <div id="@bodyId">
+                @if (collapsed)
                 {
-                    <MealForm Trip="Trip"
-                              Members="members"
-                              Meal="meal"
-                              OnSaved="StopEditing"
-                              OnCancel="StopEditing" />
+                    <p class="muted day-summary">@Summarize(dayMeals)</p>
                 }
                 else
                 {
-                    <article class="card meal"
-                             role="button"
-                             tabindex="0"
-                             @onclick="() => ShowDetail(meal)">
-                        <div class="meal-head">
-                            <span class="tag tag-accent">@meal.Type.ToSwedish()</span>
-                            <h4>@meal.Title</h4>
-                            @if (!string.IsNullOrWhiteSpace(meal.RecipeUrl))
-                            {
-                                <span class="tag" title="Recept finns">Recept</span>
-                            }
-                            <div class="spacer"></div>
-                            <button type="button"
-                                    class="btn btn-secondary btn-sm"
-                                    @onclick="() => StartEdit(meal)"
-                                    @onclick:stopPropagation="true">
-                                Redigera
-                            </button>
-                            <button type="button"
-                                    class="btn btn-danger btn-sm"
-                                    @onclick="() => DeleteAsync(meal)"
-                                    @onclick:stopPropagation="true">
-                                Ta bort
-                            </button>
-                        </div>
+                    @if (editingDate == day && editingMeal is null)
+                    {
+                        <MealForm Trip="Trip"
+                                  Members="members"
+                                  InitialDate="day"
+                                  OnSaved="OnMealCreatedAsync"
+                                  OnCancel="StopEditing" />
+                    }
 
-                        @if (meal.HasResponsible)
+                    @if (dayMeals.Count == 0 && editingDate != day)
+                    {
+                        <p class="muted no-meals">Inget planerat än.</p>
+                    }
+
+                    @foreach (var meal in dayMeals)
+                    {
+                        @if (editingMeal?.Id == meal.Id)
                         {
-                            <p class="muted" title="@meal.ResponsibleNames">Ansvarig: @meal.ResponsibleSummary</p>
+                            <MealForm Trip="Trip"
+                                      Members="members"
+                                      Meal="meal"
+                                      OnSaved="StopEditing"
+                                      OnCancel="StopEditing" />
                         }
-
-                        @if (meal.Drinks.Count > 0)
+                        else
                         {
-                            <p class="muted">Dryck: @string.Join(", ", meal.Drinks.Select(FormatDrink))</p>
-                        }
+                            <article class="card meal"
+                                     role="button"
+                                     tabindex="0"
+                                     @onclick="() => ShowDetail(meal)">
+                                <div class="meal-head">
+                                    <span class="tag tag-accent">@meal.Type.ToSwedish()</span>
+                                    <h4>@meal.Title</h4>
+                                    @if (!string.IsNullOrWhiteSpace(meal.RecipeUrl))
+                                    {
+                                        <span class="tag" title="Recept finns">Recept</span>
+                                    }
+                                    <div class="spacer"></div>
+                                    <button type="button"
+                                            class="btn btn-secondary btn-sm"
+                                            @onclick="() => StartEdit(meal)"
+                                            @onclick:stopPropagation="true">
+                                        Redigera
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm"
+                                            @onclick="() => DeleteAsync(meal)"
+                                            @onclick:stopPropagation="true">
+                                        Ta bort
+                                    </button>
+                                </div>
 
-                        @if (meal.Ingredients.Count > 0)
-                        {
-                            <ul class="ingredient-tags">
-                                @foreach (var ingredient in meal.Ingredients)
+                                @if (meal.HasResponsible)
                                 {
-                                    <li class="tag">@FormatIngredient(ingredient)</li>
+                                    <p class="muted" title="@meal.ResponsibleNames">Ansvarig: @meal.ResponsibleSummary</p>
                                 }
-                            </ul>
+
+                                @if (meal.Drinks.Count > 0)
+                                {
+                                    <p class="muted">Dryck: @string.Join(", ", meal.Drinks.Select(FormatDrink))</p>
+                                }
+
+                                @if (meal.Ingredients.Count > 0)
+                                {
+                                    <ul class="ingredient-tags">
+                                        @foreach (var ingredient in meal.Ingredients)
+                                        {
+                                            <li class="tag">@FormatIngredient(ingredient)</li>
+                                        }
+                                    </ul>
+                                }
+                            </article>
                         }
-                    </article>
+                    }
                 }
-            }
+            </div>
         </div>
     }
 </section>
@@ -122,7 +151,10 @@
 @code {
     [Parameter, EditorRequired] public Trip Trip { get; set; } = default!;
 
+    private const string SuggestionsKey = "suggestions";
+
     private List<Meal> meals = [];
+    private Dictionary<string, bool> collapseChoices = new();
     private int extrasVersion;
     private IReadOnlyList<TripMember> members = [];
     private CancellationTokenSource? listenerCts;
@@ -141,10 +173,45 @@
         }
 
         observedTripId = Trip.Id;
+        collapseChoices = new();
         var membersTask = TripService.GetMembersAsync(Trip.Id);
-        await Task.WhenAll(membersTask, IngredientService.GetUnitsAsync(), StartListeningAsync());
+        var choicesTask = CollapseState.GetAsync(CollapseScope);
+        await Task.WhenAll(membersTask, choicesTask, IngredientService.GetUnitsAsync(), StartListeningAsync());
         members = await membersTask;
+        collapseChoices = new(await choicesTask);
     }
+
+    private string CollapseScope => $"meals:{Trip.Id}";
+
+    private static string DayKey(DateOnly day) =>
+        day.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+
+    private bool IsCollapsed(string key, bool defaultCollapsed) =>
+        collapseChoices.TryGetValue(key, out var collapsed) ? collapsed : defaultCollapsed;
+
+    // Only explicit choices are stored, so a day folds away by itself once it has passed.
+    private bool IsDayCollapsed(DateOnly day) =>
+        IsCollapsed(DayKey(day), defaultCollapsed: day < DateOnly.FromDateTime(DateTime.Today));
+
+    private bool IsSuggestionsCollapsed => IsCollapsed(SuggestionsKey, defaultCollapsed: false);
+
+    private Task SetAllCollapsedAsync(bool collapsed) =>
+        SetCollapsedAsync([SuggestionsKey, .. Trip.Days().Select(DayKey)], collapsed);
+
+    private async Task SetCollapsedAsync(IEnumerable<string> keys, bool collapsed)
+    {
+        foreach (var key in keys)
+        {
+            collapseChoices[key] = collapsed;
+        }
+
+        await CollapseState.SaveAsync(CollapseScope, collapseChoices);
+    }
+
+    private static string Summarize(IReadOnlyList<Meal> dayMeals) =>
+        dayMeals.Count == 0
+            ? "Inget planerat än."
+            : string.Join(" · ", dayMeals.Select(m => $"{m.Type.ToSwedish()}: {m.Title}"));
 
     private async Task StartListeningAsync()
     {
@@ -175,11 +242,16 @@
         }, token);
     }
 
-    private void StartCreate(DateOnly day)
+    private async Task StartCreateAsync(DateOnly day)
     {
         detailMeal = null;
         editingMeal = null;
         editingDate = day;
+
+        if (IsDayCollapsed(day))
+        {
+            await SetCollapsedAsync([DayKey(day)], false);
+        }
     }
 
     private void StartEdit(Meal meal)

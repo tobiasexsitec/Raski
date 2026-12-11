@@ -1,0 +1,56 @@
+@inject IFeatureRequestService FeatureRequestService
+
+@if (errorMessage is not null)
+{
+    <div class="error-banner" role="alert">@errorMessage</div>
+}
+else if (requests is { Count: > 0 })
+{
+    <details class="my-requests">
+        <summary>Mina önskemål (@requests.Count)</summary>
+        <ul class="my-request-list">
+            @foreach (var (request, status) in requests)
+            {
+                <li class="my-request @(status.State == FeatureRequestState.Released ? "is-released" : "")">
+                    <div class="my-request-header">
+                        <strong>@request.Title</strong>
+                        @if (request.CreatedAt is { } at)
+                        {
+                            <time class="muted" datetime="@at.ToString("O")">@at.ToLocalTime().ToString("yyyy-MM-dd")</time>
+                        }
+                    </div>
+                    <FeatureRequestStatusTag Status="status" />
+                </li>
+            }
+        </ul>
+    </details>
+}
+
+@code {
+    private List<(FeatureRequest Request, FeatureRequestStatus Status)>? requests;
+    private string? errorMessage;
+
+    protected override Task OnInitializedAsync() => ReloadAsync();
+
+    public async Task ReloadAsync()
+    {
+        try
+        {
+            var mine = await FeatureRequestService.GetMineAsync();
+            var loaded = new List<(FeatureRequest, FeatureRequestStatus)>(mine.Count);
+            foreach (var request in mine)
+            {
+                loaded.Add((request, await FeatureRequestService.GetStatusAsync(request.Id)));
+            }
+
+            requests = loaded;
+            errorMessage = null;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Kunde inte hämta dina önskemål. {ex.Message}";
+        }
+
+        StateHasChanged();
+    }
+}

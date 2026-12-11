@@ -2,7 +2,9 @@
 @implements IAsyncDisposable
 
 <div class="autocomplete">
+    @* While the list is open its keys (e.g. Escape) belong to it, not to a surrounding dialog. *@
     <input type="text"
+           @ref="input"
            id="@InputId"
            class="@CssClass"
            role="combobox"
@@ -16,6 +18,7 @@
            value="@Value"
            @oninput="OnInputAsync"
            @onkeydown="OnKeyDownAsync"
+           @onkeydown:stopPropagation="IsOpen"
            @onfocus="OnFocusAsync"
            @onblur="OnBlur" />
 
@@ -76,6 +79,7 @@
     private int activeIndex = -1;
     private bool isFocused;
     private CancellationTokenSource? searchCts;
+    private ElementReference input;
 
     private bool IsOpen => isFocused && suggestions.Count > 0;
 
@@ -182,6 +186,8 @@
         await ValueChanged.InvokeAsync(Value);
         await OnItemSelected.InvokeAsync(item);
     }
+
+    public ValueTask FocusAsync() => input.FocusAsync();
 
     public ValueTask DisposeAsync()
     {
