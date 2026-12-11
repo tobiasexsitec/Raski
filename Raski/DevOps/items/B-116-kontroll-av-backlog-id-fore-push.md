@@ -1,9 +1,10 @@
 # B-116: Kontroll av backlog-id före push
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Utveckling
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 Flera sessioner skapar backlog-objekt samtidigt och tar då samma nästa id. Den 2026-12-11 fick
