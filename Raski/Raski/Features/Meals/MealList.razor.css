@@ -27,8 +27,18 @@
     text-transform: capitalize;
 }
 
+.day-header .tag {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
 .day-summary {
     margin: 0 0 var(--space-3) 0;
+}
+
+.day-summary .mine {
+    color: var(--text);
+    font-weight: 600;
 }
 
 .no-meals {

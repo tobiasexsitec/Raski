@@ -3,6 +3,7 @@
 @inject ITripService TripService
 @inject IIngredientService IngredientService
 @inject ICollapseStateService CollapseState
+@inject IHouseholdService HouseholdService
 
 <Confetti @ref="confetti" />
 
@@ -43,6 +44,10 @@
                         @FormatDay(day)
                     </button>
                 </h3>
+                @if (dayMeals.Any(IsMine))
+                {
+                    <span class="tag tag-accent">Du lagar</span>
+                }
                 <button type="button" class="btn btn-secondary btn-sm" @onclick="() => StartCreateAsync(day)">
                     + Måltid
                 </button>
@@ -51,7 +56,21 @@
             <div id="@bodyId">
                 @if (collapsed)
                 {
-                    <p class="muted day-summary">@Summarize(dayMeals)</p>
+                    <p class="muted day-summary">
+                        @if (dayMeals.Count == 0)
+                        {
+                            @("Inget planerat än.")
+                        }
+                        @for (var i = 0; i < dayMeals.Count; i++)
+                        {
+                            var meal = dayMeals[i];
+                            @if (i > 0)
+                            {
+                                @(" · ")
+                            }
+                            <span class="@(IsMine(meal) ? "mine" : null)">@SummarizeMeal(meal)</span>
+                        }
+                    </p>
                 }
                 else
                 {
@@ -169,9 +188,13 @@
 @code {
     [Parameter, EditorRequired] public Trip Trip { get; set; } = default!;
 
+    [CascadingParameter(Name = "CurrentUser")]
+    private UserProfile? CurrentUser { get; set; }
+
     private const string SuggestionsKey = "suggestions";
 
     private List<Meal> meals = [];
+    private HashSet<string> myKeys = [];
     private Dictionary<string, bool> collapseChoices = new();
     private int extrasVersion;
     private IReadOnlyList<TripMember> members = [];
@@ -196,7 +219,7 @@
         collapseChoices = new();
         var membersTask = TripService.GetMembersAsync(Trip.Id);
         var choicesTask = CollapseState.GetAsync(CollapseScope);
-        await Task.WhenAll(membersTask, choicesTask, IngredientService.GetUnitsAsync(), StartListeningAsync());
+        await Task.WhenAll(membersTask, choicesTask, IngredientService.GetUnitsAsync(), LoadMyKeysAsync(), StartListeningAsync());
         members = await membersTask;
         collapseChoices = new(await choicesTask);
     }
@@ -228,10 +251,32 @@
         await CollapseState.SaveAsync(CollapseScope, collapseChoices);
     }
 
-    private static string Summarize(IReadOnlyList<Meal> dayMeals) =>
-        dayMeals.Count == 0
-            ? "Inget planerat än."
-            : string.Join(" · ", dayMeals.Select(m => $"{m.Type.ToSwedish()}: {m.Title}"));
+    private static string SummarizeMeal(Meal meal) =>
+        meal.HasResponsible
+            ? $"{meal.Type.ToSwedish()}: {meal.Title} ({meal.ResponsibleSummary})"
+            : $"{meal.Type.ToSwedish()}: {meal.Title}";
+
+    private bool IsMine(Meal meal) => meal.ResponsibleKeys.Any(myKeys.Contains);
+
+    private async Task LoadMyKeysAsync()
+    {
+        var uid = CurrentUser?.Uid;
+        if (string.IsNullOrEmpty(uid))
+        {
+            myKeys = [];
+            return;
+        }
+
+        try
+        {
+            myKeys = ResponsibleOptions.KeysFor(uid, await HouseholdService.GetMineAsync());
+        }
+        catch (Exception)
+        {
+            // Without the household only the user's own meals are marked.
+            myKeys = [uid];
+        }
+    }
 
     private async Task StartListeningAsync()
     {

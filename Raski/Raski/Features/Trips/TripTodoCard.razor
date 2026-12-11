@@ -118,11 +118,10 @@
         try
         {
             var household = await HouseholdService.GetMineAsync();
-            myKeys = [uid];
+            myKeys = ResponsibleOptions.KeysFor(uid, household);
             myVoterUids = [uid];
             if (household is not null)
             {
-                myKeys.Add(ResponsibleOptions.HouseholdKey(household.Id));
                 myVoterUids.UnionWith(household.MemberUids);
             }
         }

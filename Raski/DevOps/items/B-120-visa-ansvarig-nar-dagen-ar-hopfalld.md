@@ -1,6 +1,6 @@
 # B-120: Visa ansvarig när dagen är hopfälld
 
-- **Status:** Idé
+- **Status:** Pågår
 - **Typ:** Patch
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
@@ -18,7 +18,8 @@ när dagarna är hopfällda, så att jag slipper fälla ut varje dag för att hi
 
 ## Acceptanskriterier
 - [ ] I en hopfälld dag visar sammanfattningen ansvariga per måltid, t.ex.
-      "Frukost: Gröt (Anna) · Middag: Tacos (Du)". Måltider utan ansvarig visas som i dag.
+      "Frukost: Gröt (Anna) · Middag: Tacos (Tobias)". Måltider utan ansvarig visas som i dag.
+- [ ] Mina måltider i sammanfattningen skrivs i fetstil.
 - [ ] Är jag eller mitt hushåll ansvarig för någon måltid den dagen visas en tagg "Du lagar"
       vid dagen, som syns även när dagen är hopfälld.
 - [ ] "Mina" räknas på samma sätt som "Du lagar X måltider" på översikten (min uid eller mitt
