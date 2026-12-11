@@ -1,0 +1,58 @@
+# B-118: Bugg: Fler saker tas bort utan bekräftelse
+
+- **Status:** Idé
+- **Typ:** Bugg
+- **Prioritet:** –
+- **Skapad:** 2026-12-11
+
+## Beskrivning
+En genomgång efter B-117 visade tre ställen där något tas bort utan en bekräftelse i en
+modaldialog:
+
+1. **Ta med-listan:** knappen "Ta bort" på en sak raderar den direkt, utan någon bekräftelse.
+2. **Onboarding, hushållssteget:** att ta bort kopplingen till en partner och att ta bort ett
+   barn bekräftas i en ruta på sidan i stället för i en modaldialog. Barnet tas bort för alla i
+   hushållet, så det ska vara svårt att göra av misstag. Samma åtgärder i profilen har redan en
+   modal.
+3. **Redigera omröstning:** tar man bort ett alternativ som har röster och sparar, försvinner
+   rösterna utan varning.
+
+## User story
+Som deltagare på en resa vill jag få bekräfta innan något tas bort så att jag inte råkar
+radera saker eller andras röster av misstag.
+
+## Acceptanskriterier
+- [ ] "Ta bort" på en sak i ta med-listan visar en modaldialog ("Ta bort <namn>?") med Ta bort
+      och Avbryt. Saken tas bort först när man bekräftar.
+- [ ] Att ta bort kopplingen till en partner i onboardingens hushållssteg bekräftas i en
+      modaldialog med bakgrund, med samma text som i dag.
+- [ ] Att ta bort ett barn i onboardingens hushållssteg bekräftas i en modaldialog med
+      bakgrund, med samma text som i dag.
+- [ ] När man sparar en omröstning där ett eller flera borttagna alternativ har röster visas
+      först en modaldialog som säger hur många röster som försvinner. Avbryt återgår till
+      redigeringen utan att något sparas.
+- [ ] Tar man bara bort alternativ utan röster sparas omröstningen direkt, som i dag.
+- [ ] Dialogerna följer appens mönster: `role="dialog"`/`alertdialog`, `aria-modal="true"`,
+      `aria-labelledby`, Escape och klick på bakgrunden stänger, fokus på Avbryt.
+
+## Öppna frågor
+- Ska röstvarningen räkna röster eller hushåll när omröstningen har en röst per hushåll?
+
+## Tekniska noteringar
+- `Features/Trips/BringList.razor`: knappen anropar `DeleteAsync(item)` direkt. Lägg till ett
+  `deleting`-fält och en modal som i `BringSections.razor` eller `MealList.razor` (B-117).
+- `Features/Onboarding/HouseholdOnboarding.razor`: `confirmUnlink` och `childToRemove` visas i
+  `<div class="confirm" role="alert">`. Byt till modal enligt
+  `Features/Profile/HouseholdSection.razor`.
+- `Features/Trips/PollCard.razor`: när ändringen sparas tas borttagna alternativ bort med
+  `DeleteOptionAsync`, och röster som inte har något alternativ kvar tas bort med
+  `DeleteVoteAsync`. Räkna berörda röster innan sparningen och visa en modal om antalet är
+  större än noll.
+- Allergier i profilen och ansvarig på en måltid tas bort direkt, men ingår inte: de är små
+  ändringar och lätta att göra om.
+- Inga ändringar i datamodell eller Firestore-regler.
+- Relaterat: B-117 (måltid tas bort utan bekräftelse).
+
+## Beslut
+- 2026-12-11: Typ Bugg bekräftad av användaren. Allergier i profilen ingår inte;
+  omröstningens alternativ med röster ingår.
