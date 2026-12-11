@@ -89,6 +89,8 @@
                     <a class="btn btn-secondary" href="admin/onskemal">Visa alla önskemål</a>
                 }
             </div>
+
+            <MyFeatureRequests @ref="myRequests" />
         }
     </section>
 </div>
@@ -107,6 +109,7 @@
     private bool isSending;
     private bool requestSent;
     private string? requestErrorMessage;
+    private MyFeatureRequests? myRequests;
 
     private async Task SubmitRequestAsync()
     {
@@ -126,6 +129,11 @@
             requestTitle = "";
             requestDescription = "";
             requestSent = true;
+
+            if (myRequests is not null)
+            {
+                await myRequests.ReloadAsync();
+            }
         }
         catch (Exception ex)
         {

@@ -78,3 +78,6 @@ Thumbs.db
 # Firebase service account keys
 *-service-account*.json
 serviceAccount*.json
+
+# Generated from the backlog at build time (B-101)
+Raski/Raski/wwwroot/feature-request-status.json

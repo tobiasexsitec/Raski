@@ -1,6 +1,6 @@
 # B-101: Mina önskemål med status från backloggen
 
-- **Status:** Idé
+- **Status:** Pågår
 - **Typ:** Funktion
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
@@ -23,30 +23,30 @@ Som användare vill jag se mina inskickade önskemål och vad som har hänt med 
 inte skickar samma sak två gånger och vet när det jag önskat finns i appen.
 
 ## Acceptanskriterier
-- [ ] Under formuläret "Önska en funktion" på Om Raski™ finns en fällbar sektion
+- [x] Under formuläret "Önska en funktion" på Om Raski™ finns en fällbar sektion
       "Mina önskemål (N)" som visar den inloggade användarens egna önskemål, nyast först.
-- [ ] Varje önskemål visar titel, datum och status: *Mottagen*, *I backloggen (B-XXX)*,
+- [x] Varje önskemål visar titel, datum och status: *Mottagen*, *I backloggen (B-XXX)*,
       *Klar – kommer i nästa version*, *Släppt i vX.Y.Z* eller *Avböjd*.
-- [ ] Släppta önskemål är grönmarkerade (färgtoken från `theme.css`, inte bara färg – även
+- [x] Släppta önskemål är grönmarkerade (färgtoken från `theme.css`, inte bara färg – även
       text/ikon för tillgänglighet).
-- [ ] Användare kan bara läsa sina egna önskemål; globala admins kan fortfarande läsa alla.
-- [ ] Admin-sidan `/admin/onskemal` visar varje önskemåls id och har en knapp som kopierar
+- [x] Användare kan bara läsa sina egna önskemål; globala admins kan fortfarande läsa alla.
+- [x] Admin-sidan `/admin/onskemal` visar varje önskemåls id och har en knapp som kopierar
       id, titel och beskrivning, så att det kan klistras in till Claude Code när ett
       backlog-objekt skapas.
-- [ ] Backlog-objekt kan ange ett eller flera önskemål i ett fält `- **Önskemål:** <id>, <id>`
+- [x] Backlog-objekt kan ange ett eller flera önskemål i ett fält `- **Önskemål:** <id>, <id>`
       (mallen `mall.md` uppdaterad).
-- [ ] Skillen `add-backlog-item` fyller i fältet när ett önskemåls-id finns i underlaget.
-- [ ] Vid bygget genereras en statusfil (t.ex. `wwwroot/feature-request-status.json`) från
+- [x] Skillen `add-backlog-item` fyller i fältet när ett önskemåls-id finns i underlaget.
+- [x] Vid bygget genereras en statusfil (t.ex. `wwwroot/feature-request-status.json`) från
       `backlog.md` och objektfilerna: önskemåls-id → backlog-ID, status och Released.
       Den innehåller inga titlar eller beskrivningar.
-- [ ] Ingen manuell inmatning av backlog-ID eller status i appen.
-- [ ] Dubbletter: ett önskemål som motsvarar ett befintligt objekt kopplas till det objektet
+- [x] Ingen manuell inmatning av backlog-ID eller status i appen.
+- [x] Dubbletter: ett önskemål som motsvarar ett befintligt objekt kopplas till det objektet
       (fältet tar flera id) och visar dess status. Det gäller även om objektet redan är klart
       eller släppt.
-- [ ] Avböjda önskemål visas med status *Avböjd*. De registreras i
+- [x] Avböjda önskemål visas med status *Avböjd*. De registreras i
       `Raski/DevOps/onskemal-avbojda.md` med önskemåls-id, motivering och en kolumn
       *Visa motivering* (ja/nej) som väljs per önskemål när det avböjs.
-- [ ] Motiveringen tas med i statusfilen och visas för användaren bara när *Visa
+- [x] Motiveringen tas med i statusfilen och visas för användaren bara när *Visa
       motivering* är ja; annars visas bara statusen.
 - [ ] Befintliga önskemål gås igenom när funktionen byggs och kopplas till befintliga
       objekt, eller registreras som avböjda.
@@ -62,15 +62,26 @@ inte skickar samma sak två gånger och vet när det jag önskat finns i appen.
   `isGlobalAdmin() || resource.data.createdByUid == request.auth.uid`. Ny metod
   `GetMineAsync` som frågar på `createdByUid` (regeln kräver att queryn filtrerar på uid).
   `FeatureRequest`/`FeatureRequestDocument` behöver exponera dokument-id.
-- Statusfilen genereras av ett MSBuild-target före bygget (t.ex. ett node-skript via
-  `Exec`) så att den finns både lokalt och i `deploy-test.yml`/`deploy-github-pages.yml`.
-  Lägg den genererade filen i `.gitignore`. Produktion byggs från `main` och visar därför
-  "Släppt" först när objektet har release-version i backloggen.
-- Statusfilen är publik men innehåller bara slumpmässiga dokument-id, B-ID och status.
-- Statusmappning: Öppna-tabellen → *I backloggen*; Klara utan Released → *Klar – kommer i
-  nästa version*; Klara med Released → *Släppt i vX.Y.Z*; listad i
-  `onskemal-avbojda.md` → *Avböjd*. Önskemål utan koppling → *Mottagen*.
+- Statusfilen `wwwroot/feature-request-status.json` genereras av MSBuild-targetet
+  `GenerateFeatureRequestStatus` i `Raski.csproj`, som kör
+  `tools/feature-request-status/generate.mjs` med `node` före varje bygge (lokalt och i
+  `deploy-test.yml`/`deploy-github-pages.yml`). Filen är genererad och ligger i
+  `.gitignore`; targetet lägger till den som `Content` så att den kommer med även när den
+  inte fanns vid evaluering. Skriptet skriver bara om filen när innehållet ändrats.
+  Produktion byggs från `main` och visar därför "Släppt" först när objektet har
+  release-version i backloggen.
+- Statusfilen är publik men innehåller bara slumpmässiga dokument-id, B-ID, status,
+  version och motiveringar markerade `ja`.
+- Statusmappning: Öppna-tabellen → *I backloggen*, med status Pågår → *Under arbete*;
+  Klara utan Released → *Klar – kommer i nästa version*; Klara med Released → *Släppt i
+  vX.Y.Z*; Borttagna eller listad i `onskemal-avbojda.md` → *Avböjd*. Önskemål utan
+  koppling → *Mottagen*. Är ett önskemål kopplat till flera objekt gäller det minst
+  färdiga. Okända B-ID och önskemål som är både länkade och avböjda ger byggvarningar.
+- `FeatureRequestService.GetStatusAsync` läser statusfilen en gång per session; saknas den
+  visas allt som *Mottagen*. Komponenterna `MyFeatureRequests` och
+  `FeatureRequestStatusTag` i `Features/About/`. Ny global klass `tag-success`.
 - Fällbar sektion med `<details>`/`<summary>` (tangentbordsåtkomligt utan extra JS).
+  Kopiering på admin-sidan med `navigator.clipboard.writeText`.
 
 ## Beslut
 - 2026-12-11: Typ Funktion.

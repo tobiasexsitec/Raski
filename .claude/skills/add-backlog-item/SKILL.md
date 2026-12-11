@@ -33,6 +33,13 @@ Backloggen består av indexfilen `Raski/DevOps/backlog.md` (tabellerna **Öppna*
 	 inga dubbla eller avslutande `-`).
    - Utgå från mallen: Status `Idé`, Prioritet `–` (om inget annat sagts), Skapad = dagens
 	 datum. Ta bort raden **Klar:**.
+   - **Önskemål från appen:** innehåller underlaget ett eller flera önskemål kopierade från
+	 `/admin/onskemal` (de börjar med `Önskemål <id>`), skriv deras id i raden
+	 `- **Önskemål:** <id>, <id>`. Annars tar du bort raden. Motsvarar önskemålet ett objekt
+	 som redan finns (även ett klart) skapas inget nytt objekt; lägg i stället till id:t i
+	 det objektets **Önskemål**-rad. Ska önskemålet avböjas, lägg en rad i
+	 `Raski/DevOps/onskemal-avbojda.md` och fråga användaren om motiveringen ska visas
+	 (`ja`/`nej`).
    - Fyll i Beskrivning, User story, Acceptanskriterier, Öppna frågor, Tekniska
 	 noteringar (koppla till befintliga modeller/tjänster/Firestore-regler och relaterade
 	 objekt) och Beslut (t.ex. att typen bekräftats).

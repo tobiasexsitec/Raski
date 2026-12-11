@@ -1,0 +1,29 @@
+<span class="tag @CssClass">@Text</span>
+@if (Status.State == FeatureRequestState.Declined && !string.IsNullOrWhiteSpace(Status.Reason))
+{
+    <span class="status-reason muted">@Status.Reason</span>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public FeatureRequestStatus Status { get; set; } = FeatureRequestStatus.Received;
+
+    private string Items => string.Join(", ", Status.BacklogIds);
+
+    private string Text => Status.State switch
+    {
+        FeatureRequestState.Backlog => $"I backloggen ({Items})",
+        FeatureRequestState.InProgress => $"Under arbete ({Items})",
+        FeatureRequestState.Done => $"Klar – kommer i nästa version ({Items})",
+        FeatureRequestState.Released => $"✓ Släppt i v{Status.Version} ({Items})",
+        FeatureRequestState.Declined => "Avböjd",
+        _ => "Mottagen"
+    };
+
+    private string CssClass => Status.State switch
+    {
+        FeatureRequestState.Released => "tag-success",
+        FeatureRequestState.Backlog or FeatureRequestState.InProgress or FeatureRequestState.Done => "tag-accent",
+        _ => ""
+    };
+}

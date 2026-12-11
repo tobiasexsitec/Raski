@@ -382,6 +382,12 @@ input[type="checkbox"] {
     color: var(--text);
 }
 
+.tag-success {
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    color: var(--text);
+}
+
 /* Validation */
 
 .valid.modified:not([type=checkbox]) {
