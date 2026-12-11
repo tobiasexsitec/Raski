@@ -1,9 +1,10 @@
 # B-100: Bugg: Inköpslistan går inte att filtrera på frukost
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Bugg
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 - **Önskemål:** KhtRmMZ3ne6Gt3HbJRuw
 
 ## Beskrivning
