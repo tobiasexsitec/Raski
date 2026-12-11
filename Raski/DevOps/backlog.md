@@ -22,7 +22,6 @@
 | [B-098](items/B-098-aktivitetslogg-pa-resan.md) | Aktivitetslogg på resan | Funktion | Idé | – | 2026-12-06 |
 | [B-099](items/B-099-bugg-reducerad-rorelse-galler-aldrig.md) | Bugg: Reducerad rörelse gäller aldrig | Bugg | Idé | – | 2026-12-07 |
 | [B-100](items/B-100-bugg-inkopslistan-gar-inte-att-filtrera-pa-frukost.md) | Bugg: Inköpslistan går inte att filtrera på frukost | Bugg | Pågår | – | 2026-12-11 |
-| [B-101](items/B-101-mina-onskemal-med-status-fran-backloggen.md) | Mina önskemål med status från backloggen | Funktion | Pågår | – | 2026-12-11 |
 | [B-102](items/B-102-bugg-planera-matforslag-hoppar-till-toppen.md) | Bugg: Planera matförslag hoppar till toppen och går långsamt | Bugg | Idé | – | 2026-12-11 |
 | [B-103](items/B-103-planera-matforslag-pa-befintlig-maltid.md) | Planera matförslag på en befintlig måltid | Patch | Idé | – | 2026-12-11 |
 | [B-104](items/B-104-kommentar-pa-drycker.md) | Kommentar på drycker | Patch | Idé | – | 2026-12-11 |
@@ -36,6 +35,7 @@
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
+| [B-101](items/B-101-mina-onskemal-med-status-fran-backloggen.md) | Mina önskemål med status från backloggen | Funktion | – | 2026-12-11 | |
 | [B-095](items/B-095-bekrafta-innan-deltagare-tas-bort-fran-resa.md) | Bekräfta innan deltagare tas bort från resa | Patch | – | 2026-12-02 | 1.1.2 |
 | [B-094](items/B-094-byt-till-claude-code.md) | Byt till Claude Code | Utveckling | – | 2026-12-02 | 1.1.2 |
 | [B-093](items/B-093-ta-bort-svarsalternativ-i-omrostning.md) | Ta bort svarsalternativ i omröstning | Patch | – | 2026-11-27 | 1.1.2 |

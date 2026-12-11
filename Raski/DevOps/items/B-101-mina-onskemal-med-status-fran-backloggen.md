@@ -1,9 +1,10 @@
 # B-101: Mina önskemål med status från backloggen
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Funktion
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 - **Önskemål:** bh2WLqDzgn81OxXSz1vX
 
 ## Beskrivning
@@ -49,7 +50,7 @@ inte skickar samma sak två gånger och vet när det jag önskat finns i appen.
       *Visa motivering* (ja/nej) som väljs per önskemål när det avböjs.
 - [x] Motiveringen tas med i statusfilen och visas för användaren bara när *Visa
       motivering* är ja; annars visas bara statusen.
-- [ ] Befintliga önskemål gås igenom när funktionen byggs och kopplas till befintliga
+- [x] Befintliga önskemål gås igenom när funktionen byggs och kopplas till befintliga
       objekt, eller registreras som avböjda.
 
 ## Öppna frågor
