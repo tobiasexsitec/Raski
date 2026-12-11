@@ -28,12 +28,12 @@
 | [B-107](items/B-107-flikarna-pa-resan-alltid-synliga.md) | Flikarna på resan alltid synliga | Patch | Idé | – | 2026-12-11 |
 | [B-108](items/B-108-fall-ihop-forslag-och-dagar-under-maltider.md) | Fäll ihop förslag och dagar under Måltider | Patch | Pågår | – | 2026-12-11 |
 | [B-109](items/B-109-du-lagar-x-maltider-visar-mina-maltider.md) | "Du lagar X måltider" visar mina måltider | Patch | Idé | – | 2026-12-11 |
-| [B-111](items/B-111-en-worktree-per-backlog-objekt.md) | En worktree per backlog-objekt | Utveckling | Pågår | – | 2026-12-11 |
 
 ## Klara
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
+| [B-111](items/B-111-en-worktree-per-backlog-objekt.md) | En worktree per backlog-objekt | Utveckling | – | 2026-12-11 | |
 | [B-100](items/B-100-bugg-inkopslistan-gar-inte-att-filtrera-pa-frukost.md) | Bugg: Inköpslistan går inte att filtrera på frukost | Bugg | – | 2026-12-11 | |
 | [B-110](items/B-110-bugg-redigera-ingrediens-oppnas-utom-synhall.md) | Bugg: Redigera ingrediens öppnas utom synhåll | Bugg | – | 2026-12-11 | |
 | [B-102](items/B-102-bugg-planera-matforslag-hoppar-till-toppen.md) | Bugg: Planera matförslag hoppar till toppen och går långsamt | Bugg | – | 2026-12-11 | |

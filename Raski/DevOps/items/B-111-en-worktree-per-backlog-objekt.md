@@ -1,9 +1,10 @@
 # B-111: En worktree per backlog-objekt
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Utveckling
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 Flera Claude Code-sessioner körs ofta samtidigt i samma mapp. Då byter de branch under
@@ -19,16 +20,16 @@ Som utvecklare vill jag att varje session arbetar i en egen worktree så att jag
 sessioner samtidigt utan att de stör varandra.
 
 ## Acceptanskriterier
-- [ ] Skillen `start-backlog-item` skapar `.claude/worktrees/B-XXX` med branchen
+- [x] Skillen `start-backlog-item` skapar `.claude/worktrees/B-XXX` med branchen
       `feature/B-XXX-slug` från `origin/develop`, utan upstream, och flyttar sessionen dit.
-- [ ] Skillen beskriver hur worktreen och branchen städas bort när objektet är klart, utan att
+- [x] Skillen beskriver hur worktreen och branchen städas bort när objektet är klart, utan att
       något som saknas på `develop` går förlorat.
-- [ ] `CLAUDE.md` säger att arbete på backlog-objekt alltid sker i en worktree och att
+- [x] `CLAUDE.md` säger att arbete på backlog-objekt alltid sker i en worktree och att
       huvudmappen står på `develop`.
-- [ ] Copilot-instruktionerna säger att mapparna under `.claude/worktrees/` inte ska röras.
-- [ ] Commit-hooken fungerar i en ny worktree utan att man kör `npm install` där.
-- [ ] `.claude/worktrees/` är ignorerad av git.
-- [ ] Bygget fungerar i en worktree.
+- [x] Copilot-instruktionerna säger att mapparna under `.claude/worktrees/` inte ska röras.
+- [x] Commit-hooken fungerar i en ny worktree utan att man kör `npm install` där.
+- [x] `.claude/worktrees/` är ignorerad av git.
+- [x] Bygget fungerar i en worktree.
 
 ## Öppna frågor
 - Inga.
