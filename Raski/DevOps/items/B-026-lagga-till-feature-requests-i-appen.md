@@ -29,5 +29,4 @@ att de kan hamna i backloggen.
 
 ## Beslut
 - Lagras i Firestore (inte GitHub-issues).
-visas bara för admins).
 - Släppt i version 0.21.0.
