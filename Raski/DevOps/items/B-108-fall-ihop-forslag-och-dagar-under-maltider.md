@@ -1,6 +1,6 @@
 # B-108: Fäll ihop förslag och dagar under Måltider
 
-- **Status:** Idé
+- **Status:** Pågår
 - **Typ:** Patch
 - **Prioritet:** –
 - **Skapad:** 2026-12-11

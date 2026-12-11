@@ -2,64 +2,82 @@
 
 <section class="card suggestions" aria-labelledby="suggestions-heading">
     <div class="suggestions-header">
-        <h2 id="suggestions-heading">Förslag på mat</h2>
+        <h2 id="suggestions-heading">
+            <button type="button"
+                    class="collapse-toggle"
+                    aria-expanded="@(Collapsed ? "false" : "true")"
+                    aria-controls="suggestions-body"
+                    @onclick="ToggleAsync">
+                Förslag på mat
+                @if (Collapsed && !isLoading)
+                {
+                    <span class="tag">@suggestions.Count</span>
+                }
+            </button>
+        </h2>
         @if (!isLoading)
         {
             <button type="button" class="btn btn-secondary btn-sm" @onclick="StartCreate">+ Förslag</button>
         }
     </div>
-    <p class="muted">Idéer att planera utifrån. Förslag hamnar inte i inköpslistan.</p>
 
     @if (errorMessage is not null)
     {
         <div class="error-banner">@errorMessage</div>
     }
 
-    @if (isLoading)
-    {
-        <p class="muted">Hämtar…</p>
-    }
-    else if (suggestions.Count == 0)
-    {
-        <p class="muted">Inga förslag än.</p>
-    }
-    else
-    {
-        <ul class="suggestion-list">
-            @foreach (var suggestion in suggestions)
+    <div id="suggestions-body" class="suggestions-body">
+        @if (!Collapsed)
+        {
+            <p class="muted">Idéer att planera utifrån. Förslag hamnar inte i inköpslistan.</p>
+
+            if (isLoading)
             {
-                <li>
-                    <div class="suggestion-head">
-                        <span class="name">@suggestion.Title</span>
-                        @if (!string.IsNullOrWhiteSpace(suggestion.RecipeUrl))
-                        {
-                            <a class="tag" href="@suggestion.RecipeUrl" target="_blank" rel="noopener noreferrer">Recept</a>
-                        }
-                        <span class="spacer"></span>
-                        <button type="button"
-                                class="btn btn-secondary btn-sm"
-                                aria-label="@($"Gör {suggestion.Title} till måltid")"
-                                disabled="@isSaving"
-                                @onclick="() => StartConvert(suggestion)">Planera</button>
-                        <button type="button"
-                                class="btn btn-icon btn-sm"
-                                aria-label="@($"Redigera {suggestion.Title}")"
-                                disabled="@isSaving"
-                                @onclick="() => StartEdit(suggestion)">✎</button>
-                        <button type="button"
-                                class="btn btn-icon btn-sm"
-                                aria-label="@($"Ta bort {suggestion.Title}")"
-                                disabled="@isSaving"
-                                @onclick="() => deleting = suggestion">✕</button>
-                    </div>
-                    @if (!string.IsNullOrWhiteSpace(suggestion.Comment))
-                    {
-                        <p class="muted comment">@suggestion.Comment</p>
-                    }
-                </li>
+                <p class="muted">Hämtar…</p>
             }
-        </ul>
-    }
+            else if (suggestions.Count == 0)
+            {
+                <p class="muted">Inga förslag än.</p>
+            }
+            else
+            {
+                <ul class="suggestion-list">
+                    @foreach (var suggestion in suggestions)
+                    {
+                        <li>
+                            <div class="suggestion-head">
+                                <span class="name">@suggestion.Title</span>
+                                @if (!string.IsNullOrWhiteSpace(suggestion.RecipeUrl))
+                                {
+                                    <a class="tag" href="@suggestion.RecipeUrl" target="_blank" rel="noopener noreferrer">Recept</a>
+                                }
+                                <span class="spacer"></span>
+                                <button type="button"
+                                        class="btn btn-secondary btn-sm"
+                                        aria-label="@($"Gör {suggestion.Title} till måltid")"
+                                        disabled="@isSaving"
+                                        @onclick="() => StartConvert(suggestion)">Planera</button>
+                                <button type="button"
+                                        class="btn btn-icon btn-sm"
+                                        aria-label="@($"Redigera {suggestion.Title}")"
+                                        disabled="@isSaving"
+                                        @onclick="() => StartEdit(suggestion)">✎</button>
+                                <button type="button"
+                                        class="btn btn-icon btn-sm"
+                                        aria-label="@($"Ta bort {suggestion.Title}")"
+                                        disabled="@isSaving"
+                                        @onclick="() => deleting = suggestion">✕</button>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(suggestion.Comment))
+                            {
+                                <p class="muted comment">@suggestion.Comment</p>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        }
+    </div>
 </section>
 
 @if (isFormOpen)
@@ -141,6 +159,8 @@
 @code {
     [Parameter, EditorRequired] public Trip Trip { get; set; } = default!;
     [Parameter, EditorRequired] public IReadOnlyList<TripMember> Members { get; set; } = [];
+    [Parameter] public bool Collapsed { get; set; }
+    [Parameter] public EventCallback<bool> CollapsedChanged { get; set; }
 
     private IReadOnlyList<MealSuggestion> suggestions = [];
     private string? loadedTripId;
@@ -189,6 +209,8 @@
             isLoading = false;
         }
     }
+
+    private Task ToggleAsync() => CollapsedChanged.InvokeAsync(!Collapsed);
 
     private void StartCreate() => OpenForm(new MealSuggestion());
 
