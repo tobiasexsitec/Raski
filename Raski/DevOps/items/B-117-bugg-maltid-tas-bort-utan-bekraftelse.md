@@ -1,9 +1,10 @@
 # B-117: Bugg: Måltid tas bort utan bekräftelse
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Bugg
 - **Prioritet:** Hög
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 Klickar man på "Ta bort" på en måltid under Måltider raderas den direkt, utan någon
@@ -15,12 +16,12 @@ Som deltagare på en resa vill jag bekräfta innan en måltid tas bort så att j
 radera en måltid av misstag.
 
 ## Acceptanskriterier
-- [ ] "Ta bort" på en måltid öppnar en bekräftelsedialog (modal med bakgrund) i stället för
+- [x] "Ta bort" på en måltid öppnar en bekräftelsedialog (modal med bakgrund) i stället för
   att radera direkt.
-- [ ] Dialogen visar vilken måltid som tas bort och har knapparna "Ta bort" och "Avbryt".
-- [ ] "Avbryt" och klick på bakgrunden stänger dialogen utan att något raderas.
-- [ ] Först "Ta bort" i dialogen raderar måltiden; misslyckas det visas ett felmeddelande.
-- [ ] Dialogen har `role="dialog"`, `aria-modal="true"` och en rubrik kopplad med
+- [x] Dialogen visar vilken måltid som tas bort och har knapparna "Ta bort" och "Avbryt".
+- [x] "Avbryt" och klick på bakgrunden stänger dialogen utan att något raderas.
+- [x] Först "Ta bort" i dialogen raderar måltiden; misslyckas det visas ett felmeddelande.
+- [x] Dialogen har `role="dialog"`, `aria-modal="true"` och en rubrik kopplad med
   `aria-labelledby`.
 
 ## Öppna frågor

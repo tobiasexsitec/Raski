@@ -28,12 +28,12 @@
 | [B-107](items/B-107-flikarna-pa-resan-alltid-synliga.md) | Flikarna på resan alltid synliga | Patch | Idé | – | 2026-12-11 |
 | [B-109](items/B-109-du-lagar-x-maltider-visar-mina-maltider.md) | "Du lagar X måltider" visar mina måltider | Patch | Idé | – | 2026-12-11 |
 | [B-114](items/B-114-dra-och-slapp-ingredienser-i-frukosten.md) | Dra och släpp ingredienser i frukosten | Patch | Idé | – | 2026-12-11 |
-| [B-117](items/B-117-bugg-maltid-tas-bort-utan-bekraftelse.md) | Bugg: Måltid tas bort utan bekräftelse | Bugg | Pågår | Hög | 2026-12-11 |
 
 ## Klara
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
+| [B-117](items/B-117-bugg-maltid-tas-bort-utan-bekraftelse.md) | Bugg: Måltid tas bort utan bekräftelse | Bugg | Hög | 2026-12-11 | |
 | [B-115](items/B-115-registrera-onskemal-at-en-anvandare.md) | Registrera önskemål åt en användare | Utveckling | – | 2026-12-11 | |
 | [B-113](items/B-113-visa-vem-som-skickat-in-onskemalet.md) | Visa vem som skickat in önskemålet | Utveckling | – | 2026-12-11 | |
 | [B-112](items/B-112-fall-ihop-release-notes.md) | Fäll ihop release notes | Patch | – | 2026-12-11 | 1.2.0 |
