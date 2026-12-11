@@ -29,12 +29,12 @@
 | [B-109](items/B-109-du-lagar-x-maltider-visar-mina-maltider.md) | "Du lagar X måltider" visar mina måltider | Patch | Idé | – | 2026-12-11 |
 | [B-114](items/B-114-dra-och-slapp-ingredienser-i-frukosten.md) | Dra och släpp ingredienser i frukosten | Patch | Idé | – | 2026-12-11 |
 | [B-118](items/B-118-bugg-fler-saker-tas-bort-utan-bekraftelse.md) | Bugg: Fler saker tas bort utan bekräftelse | Bugg | Idé | – | 2026-12-11 |
-| [B-119](items/B-119-visa-mer-for-frukostlistan.md) | Visa mer för frukostlistan | Patch | Pågår | – | 2026-12-11 |
 
 ## Klara
 
 | ID | Titel | Typ | Prioritet | Klar | Released |
 | --- | --- | --- | --- | --- | --- |
+| [B-119](items/B-119-visa-mer-for-frukostlistan.md) | Visa mer för frukostlistan | Patch | – | 2026-12-11 | |
 | [B-117](items/B-117-bugg-maltid-tas-bort-utan-bekraftelse.md) | Bugg: Måltid tas bort utan bekräftelse | Bugg | Hög | 2026-12-11 | 1.2.1 |
 | [B-116](items/B-116-kontroll-av-backlog-id-fore-push.md) | Kontroll av backlog-id före push | Utveckling | – | 2026-12-11 | 1.2.1 |
 | [B-115](items/B-115-registrera-onskemal-at-en-anvandare.md) | Registrera önskemål åt en användare | Utveckling | – | 2026-12-11 | 1.2.1 |

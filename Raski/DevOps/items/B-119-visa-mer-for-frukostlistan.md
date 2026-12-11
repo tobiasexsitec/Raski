@@ -1,9 +1,10 @@
 # B-119: Visa mer för frukostlistan
 
-- **Status:** Pågår
+- **Status:** Klar
 - **Typ:** Patch
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
+- **Klar:** 2026-12-11
 
 ## Beskrivning
 På fliken Måltider kan listan med frukostingredienser bli lång och ta väldigt mycket plats, så
