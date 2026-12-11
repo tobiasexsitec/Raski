@@ -326,9 +326,10 @@ service cloud.firestore {
 	  allow delete: if isGlobalAdmin();
 	}
 
+	// Anyone may add a tag, but only global admins may remove one (B-100).
 	match /tags/{tagId} {
 	  allow read, create, update: if isSignedIn();
-	  allow delete: if false;
+	  allow delete: if isGlobalAdmin();
 	}
 
 	// Invitations are keyed by the lowercased email address. A trip owner can

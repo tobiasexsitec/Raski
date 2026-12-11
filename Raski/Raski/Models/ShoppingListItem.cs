@@ -5,15 +5,60 @@ public sealed record AmountPerUnit(string Unit, decimal Amount);
 /// <summary>The shared state of a shopping list row: whether it is bought and which car buys it.</summary>
 public sealed record ShoppingItemState(bool Checked, string CarId);
 
-/// <summary>One meal's contribution to a shopping list row, used for filtering by meal or responsible.</summary>
+/// <summary>One meal's contribution to a shopping list row, used for filtering by meal category or responsible.</summary>
 public sealed record ShoppingListSource(
-    string MealKey,
-    string MealTitle,
+    string Category,
     IReadOnlyList<MealResponsible> Responsibles,
     string Unit,
     decimal Amount)
 {
     public bool HasResponsible(string key) => Responsibles.Any(r => r.Key == key);
+}
+
+/// <summary>
+/// What a shopping list row is bought for on this trip. Unlike ingredient tags, which are
+/// global, the category comes from the meal the ingredient is used in.
+/// </summary>
+public static class MealCategories
+{
+    public const string Breakfast = "breakfast";
+    public const string Lunch = "lunch";
+    public const string Starter = "starter";
+    public const string Dinner = "dinner";
+    public const string Dessert = "dessert";
+    public const string Other = "other";
+    public const string Drinks = "drinks";
+    public const string Snacks = "snacks";
+    public const string Extras = "extras";
+
+    /// <summary>In the order they are offered as filters.</summary>
+    public static readonly IReadOnlyList<string> All =
+        [Breakfast, Lunch, Starter, Dinner, Dessert, Other, Drinks, Snacks, Extras];
+
+    public static string For(MealType type) => type switch
+    {
+        MealType.Lunch => Lunch,
+        MealType.Starter => Starter,
+        MealType.Dessert => Dessert,
+        MealType.Other => Other,
+        _ => Dinner
+    };
+
+    public static string ForExtra(string extraCategory) =>
+        extraCategory == ExtraCategories.Snacks ? Snacks : Extras;
+
+    public static string Display(string category) => category switch
+    {
+        Breakfast => "Frukost",
+        Lunch => MealType.Lunch.ToSwedish(),
+        Starter => MealType.Starter.ToSwedish(),
+        Dessert => MealType.Dessert.ToSwedish(),
+        Other => MealType.Other.ToSwedish(),
+        Drinks => "Dryck",
+        Snacks => ExtraCategories.Display(ExtraCategories.Snacks),
+        Extras => ExtraCategories.Display(ExtraCategories.Other),
+        _ => MealType.Dinner.ToSwedish()
+    };
 }
 
 public static class ExtraCategories

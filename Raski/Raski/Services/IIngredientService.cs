@@ -36,6 +36,9 @@ public interface IIngredientService
 
     /// <summary>Adds a tag to the register. Returns the normalized tag.</summary>
     Task<string> AddTagAsync(string tag, CancellationToken ct = default);
+
+    /// <summary>Removes a user created tag from the register and from every ingredient that has it.</summary>
+    Task DeleteTagAsync(string tag, CancellationToken ct = default);
     Task<Ingredient> GetOrCreateAsync(string name, string? unit, CancellationToken ct = default);
 
     /// <summary>Like GetOrCreateAsync, but new entries get the given tags.</summary>

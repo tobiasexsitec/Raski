@@ -59,7 +59,7 @@
     border-bottom-color: var(--accent);
 }
 
-.car-filter {
+.chip-filter {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
