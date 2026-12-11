@@ -45,14 +45,6 @@ else if (page == Page.Partner)
                     </li>
                 }
             </ul>
-            @if (confirmUnlink)
-            {
-                <div class="confirm" role="alert">
-                    <p>Ta bort kopplingen? Ni får varsitt hushåll och barnen finns kvar hos er båda.</p>
-                    <button type="button" class="btn btn-danger" disabled="@isSaving" @onclick="UnlinkAsync">Ta bort</button>
-                    <button type="button" class="btn btn-secondary" disabled="@isSaving" @onclick="() => confirmUnlink = false">Avbryt</button>
-                </div>
-            }
         }
         else if (!showPartnerSearch)
         {
@@ -119,14 +111,6 @@ else if (page == Page.Children)
                     </li>
                 }
             </ul>
-            @if (childToRemove is not null)
-            {
-                <div class="confirm" role="alert">
-                    <p>Ta bort @childToRemove.Name? Barnet tas bort för alla i hushållet.</p>
-                    <button type="button" class="btn btn-danger" disabled="@isSaving" @onclick="RemoveChildAsync">Ta bort</button>
-                    <button type="button" class="btn btn-secondary" disabled="@isSaving" @onclick="() => childToRemove = null">Avbryt</button>
-                </div>
-            }
         }
         else
         {
@@ -186,6 +170,43 @@ else
     </section>
 }
 
+@if (confirmUnlink)
+{
+    <div class="backdrop" @onclick="CancelDialog">
+        <div class="dialog card"
+             role="alertdialog"
+             aria-modal="true"
+             aria-labelledby="onb-unlink-title"
+             @onclick:stopPropagation="true"
+             @onkeydown="OnDialogKeyDown">
+            <h2 id="onb-unlink-title">Ta bort kopplingen?</h2>
+            <p>Ni får varsitt hushåll och barnen finns kvar hos er båda.</p>
+            <div class="row-inline">
+                <button type="button" class="btn btn-danger" disabled="@isSaving" @onclick="UnlinkAsync">Ta bort</button>
+                <button type="button" class="btn btn-secondary" disabled="@isSaving" @ref="cancelDialogButton" @onclick="CancelDialog">Avbryt</button>
+            </div>
+        </div>
+    </div>
+}
+else if (childToRemove is not null)
+{
+    <div class="backdrop" @onclick="CancelDialog">
+        <div class="dialog card"
+             role="alertdialog"
+             aria-modal="true"
+             aria-labelledby="onb-remove-child-title"
+             @onclick:stopPropagation="true"
+             @onkeydown="OnDialogKeyDown">
+            <h2 id="onb-remove-child-title">Ta bort @childToRemove.Name?</h2>
+            <p>Barnet tas bort för alla i hushållet.</p>
+            <div class="row-inline">
+                <button type="button" class="btn btn-danger" disabled="@isSaving" @onclick="RemoveChildAsync">Ta bort</button>
+                <button type="button" class="btn btn-secondary" disabled="@isSaving" @ref="cancelDialogButton" @onclick="CancelDialog">Avbryt</button>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     private enum Page { Intro, Partner, Children, Child }
 
@@ -211,6 +232,8 @@ else
     private bool showPartnerSearch;
     private bool partnerNotFound;
     private Child? childToRemove;
+    private bool dialogFocused;
+    private ElementReference cancelDialogButton;
     private string? errorMessage;
     private string householdName = "";
     private string savedHouseholdName = "";
@@ -254,6 +277,40 @@ else
         catch (Exception)
         {
             // Starting empty is fine; saving reports any real problem.
+        }
+    }
+
+    private bool IsDialogOpen => confirmUnlink || childToRemove is not null;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (IsDialogOpen && !dialogFocused)
+        {
+            dialogFocused = true;
+            await cancelDialogButton.FocusAsync();
+        }
+        else if (!IsDialogOpen)
+        {
+            dialogFocused = false;
+        }
+    }
+
+    private void CancelDialog()
+    {
+        if (isSaving)
+        {
+            return;
+        }
+
+        confirmUnlink = false;
+        childToRemove = null;
+    }
+
+    private void OnDialogKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            CancelDialog();
         }
     }
 
@@ -347,22 +404,29 @@ else
         }, "Kunde inte koppla ihop er.");
     }
 
-    private Task UnlinkAsync() =>
-        RunAsync(async () =>
+    // The dialogs close even on failure so the error banner behind them is visible.
+    private async Task UnlinkAsync()
+    {
+        await RunAsync(async () =>
         {
             await ApplyAsync(await HouseholdService.UnlinkAsync());
-            confirmUnlink = false;
             showPartnerSearch = false;
         }, "Kunde inte ta bort kopplingen.");
+        confirmUnlink = false;
+    }
 
-    private Task RemoveChildAsync() =>
-        childToRemove is not { } child
-            ? Task.CompletedTask
-            : RunAsync(async () =>
-            {
-                await ApplyAsync(await HouseholdService.RemoveChildAsync(child.Id));
-                childToRemove = null;
-            }, "Kunde inte ta bort barnet.");
+    private async Task RemoveChildAsync()
+    {
+        if (childToRemove is not { } child)
+        {
+            return;
+        }
+
+        await RunAsync(
+            async () => await ApplyAsync(await HouseholdService.RemoveChildAsync(child.Id)),
+            "Kunde inte ta bort barnet.");
+        childToRemove = null;
+    }
 
     private async Task SaveChildAsync()
     {

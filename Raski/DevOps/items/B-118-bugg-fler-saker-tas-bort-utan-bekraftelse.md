@@ -1,6 +1,6 @@
 # B-118: Bugg: Fler saker tas bort utan bekräftelse
 
-- **Status:** Idé
+- **Status:** Pågår
 - **Typ:** Bugg
 - **Prioritet:** –
 - **Skapad:** 2026-12-11
@@ -34,9 +34,11 @@ radera saker eller andras röster av misstag.
 - [ ] Tar man bara bort alternativ utan röster sparas omröstningen direkt, som i dag.
 - [ ] Dialogerna följer appens mönster: `role="dialog"`/`alertdialog`, `aria-modal="true"`,
       `aria-labelledby`, Escape och klick på bakgrunden stänger, fokus på Avbryt.
+- [ ] Bekräftelserna för att ta bort en omröstning och en policy visas som modaler med bakgrund
+      (de saknade stilar och hamnade mitt på sidan).
 
 ## Öppna frågor
-- Ska röstvarningen räkna röster eller hushåll när omröstningen har en röst per hushåll?
+- Inga.
 
 ## Tekniska noteringar
 - `Features/Trips/BringList.razor`: knappen anropar `DeleteAsync(item)` direkt. Lägg till ett
@@ -48,6 +50,12 @@ radera saker eller andras röster av misstag.
   `DeleteOptionAsync`, och röster som inte har något alternativ kvar tas bort med
   `DeleteVoteAsync`. Räkna berörda röster innan sparningen och visa en modal om antalet är
   större än noll.
+- `PollCard.razor` och `TripPolicies.razor` hade redan en bekräftelse, men ingen scoped CSS för
+  `.backdrop`/`.dialog`, så dialogen visades utan bakgrund mitt i sidan. Stilarna läggs till.
+- Onboardingen har `perspective` på `.onboarding`, vilket gör den till containing block för
+  `position: fixed`. Dialogen täcker därför sidan bara när den inte är scrollad; fokus på Avbryt
+  scrollar dialogen till synlig yta. Dialogen sätter `color: var(--text)` eftersom onboardingen
+  har vit text.
 - Allergier i profilen och ansvarig på en måltid tas bort direkt, men ingår inte: de är små
   ändringar och lätta att göra om.
 - Inga ändringar i datamodell eller Firestore-regler.
@@ -56,3 +64,6 @@ radera saker eller andras röster av misstag.
 ## Beslut
 - 2026-12-11: Typ Bugg bekräftad av användaren. Allergier i profilen ingår inte;
   omröstningens alternativ med röster ingår.
+- 2026-12-11: Röstvarningen räknar röster. Med en röst per hushåll är en röst ett hushålls röst,
+  så antalet blir rätt i båda lägena. En röst med flera val försvinner inte helt, bara valet av
+  det borttagna alternativet; den räknas ändå, eftersom den ändras.
